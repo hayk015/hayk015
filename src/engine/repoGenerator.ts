@@ -1,0 +1,470 @@
+import { ANIMATION_PRESETS, SOURCE_REPO_URL, TERMINAL_THEMES } from '../data/presets';
+import type { PortfolioData, StudioConfig } from '../types/studio';
+
+function pyStr(value: string): string {
+  return JSON.stringify(value ?? '');
+}
+
+export function generateCustomPythonScript(
+  portfolio: PortfolioData,
+  config: StudioConfig
+): string {
+  const theme = TERMINAL_THEMES.find((t) => t.id === config.theme) ?? TERMINAL_THEMES[0];
+  const selectedNames = config.selectedAnimations.map((id) => {
+    const found = ANIMATION_PRESETS.find((p) => p.id === id);
+    return found ? `${found.name} (${found.sourceInspiration})` : id;
+  });
+
+  const skillsPy = portfolio.skills
+    .map(
+      (s) =>
+        `    {"category": ${pyStr(s.category)}, "level": ${s.level}, "items": [${s.items
+          .map(pyStr)
+          .join(', ')}]},`
+    )
+    .join('\n');
+
+  const projectsPy = portfolio.projects
+    .map(
+      (p) =>
+        `    {"name": ${pyStr(p.name)}, "summary": ${pyStr(p.summary)}, "stack": ${pyStr(
+          p.stack
+        )}, "url": ${pyStr(p.url)}},`
+    )
+    .join('\n');
+
+  const sceneCalls = config.selectedAnimations
+    .map((id) => {
+      switch (id) {
+        case 'bios-boot':
+          return '    scene_bios_boot(t, stats)';
+        case 'matrix-rain':
+          return '    scene_matrix_rain(t)';
+        case 'cipher-scramble':
+          return '    scene_cipher_scramble(t)';
+        case 'neofetch-card':
+          return '    scene_neofetch_card(t, stats)';
+        case 'ascii-donut':
+          return '    scene_ascii_donut(t)';
+        case 'cava-bars':
+          return '    scene_cava_bars(t)';
+        case 'pipes-flow':
+          return '    scene_pipes_outro(t)';
+        default:
+          return '';
+      }
+    })
+    .filter(Boolean)
+    .join('\n');
+
+  return `#!/usr/bin/env python3
+"""
+Custom Profile Terminal GIF Generator for ${SOURCE_REPO_URL}
+Owner     : ${portfolio.fullName} (@${portfolio.githubUsername})
+Theme     : ${theme.name} (THEME=${theme.repoVar})
+Animations: ${selectedNames.join(', ')}
+
+Drop this file into the root of your fork of dbuzatto/gif-terminal and run:
+    pip install github-readme-terminal requests pillow
+    python generate_custom_profile.py
+"""
+
+import math
+import os
+import random
+import requests
+import gifos
+
+# ---------------------------------------------------------------------------
+# Portfolio Configuration (Auto-synced from your Portfolio Studio)
+# ---------------------------------------------------------------------------
+GITHUB_USERNAME = os.getenv("GITHUB_REPOSITORY_OWNER") or ${pyStr(portfolio.githubUsername)}
+GH_TOKEN = os.getenv("GH_TOKEN", "")
+THEME = os.getenv("THEME", ${pyStr(theme.repoVar)})
+WALLPAPER = os.getenv("WALLPAPER", "")
+
+PROFILE = {
+    "full_name": ${pyStr(portfolio.fullName)},
+    "handle": ${pyStr(portfolio.handle)},
+    "role": ${pyStr(portfolio.role)},
+    "tagline": ${pyStr(portfolio.tagline)},
+    "location": ${pyStr(portfolio.location)},
+    "email": ${pyStr(portfolio.email)},
+    "portfolio_url": ${pyStr(portfolio.portfolioUrl)},
+    "education": ${pyStr(portfolio.education)},
+    "focus_areas": [${portfolio.focusAreas.map(pyStr).join(', ')}],
+    "prompt_host": ${pyStr(config.customPromptHost)},
+}
+
+SKILLS = [
+${skillsPy}
+]
+
+PROJECTS = [
+${projectsPy}
+]
+
+FALLBACK_STATS = {
+    "commits": ${portfolio.stats.commits},
+    "stars": ${portfolio.stats.stars},
+    "repos": ${portfolio.stats.repos},
+    "followers": ${portfolio.stats.followers},
+    "rank": ${pyStr(portfolio.stats.rank)},
+}
+
+SHOW_LIVE_STATS = ${config.showLiveStats ? 'True' : 'False'}
+FPS = ${config.fps}
+WIDTH = ${config.width}
+HEIGHT = ${config.height}
+
+
+def fetch_live_github_stats(username: str) -> dict:
+    """Fetches live GitHub profile statistics with graceful fallback."""
+    if not SHOW_LIVE_STATS or not username:
+        return FALLBACK_STATS.copy()
+
+    headers = {"Accept": "application/vnd.github+json"}
+    if GH_TOKEN:
+        headers["Authorization"] = f"Bearer {GH_TOKEN}"
+
+    try:
+        user_resp = requests.get(
+            f"https://api.github.com/users/{username}", headers=headers, timeout=10
+        )
+        repos_resp = requests.get(
+            f"https://api.github.com/users/{username}/repos?per_page=100",
+            headers=headers,
+            timeout=10,
+        )
+        if user_resp.status_code != 200:
+            return FALLBACK_STATS.copy()
+
+        user_data = user_resp.json()
+        repos_data = repos_resp.json() if repos_resp.status_code == 200 else []
+        total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos_data if isinstance(r, dict))
+
+        # Use gifos built-in stats utility when token is configured
+        try:
+            g_stats = gifos.utils.fetch_github_stats(user_name=username)
+            commits = getattr(g_stats, "total_commits_last_year", FALLBACK_STATS["commits"])
+            rank = getattr(getattr(g_stats, "user_rank", None), "level", FALLBACK_STATS["rank"])
+        except Exception:
+            commits = FALLBACK_STATS["commits"]
+            rank = FALLBACK_STATS["rank"]
+
+        return {
+            "commits": commits,
+            "stars": total_stars or FALLBACK_STATS["stars"],
+            "repos": int(user_data.get("public_repos", FALLBACK_STATS["repos"])),
+            "followers": int(user_data.get("followers", FALLBACK_STATS["followers"])),
+            "rank": str(rank),
+        }
+    except Exception:
+        return FALLBACK_STATS.copy()
+
+
+def scene_bios_boot(t: gifos.Terminal, stats: dict) -> None:
+    """Scene: Retro BIOS POST Boot (inspired by gifos & IBM BIOS)."""
+    t.clear_frame()
+    t.gen_text("\\x1b[96mGIFOS-BIOS v4.2 (C) 2026 Custom Profile Firmware\\x1b[0m", row_num=1)
+    t.gen_text(f"\\x1b[90mTarget Repo : dbuzatto/gif-terminal (THEME={THEME})\\x1b[0m", row_num=2)
+
+    for mem in (640, 8192, 32768, 65536):
+        t.delete_row(row_num=4)
+        t.gen_text(f"Memory Test : {mem:>5}K OK", row_num=4)
+        t.clone_frame(2)
+
+    boot_lines = [
+        f"\\x1b[92m[ OK ]\\x1b[0m Identity  -> {PROFILE['full_name']} (@{PROFILE['handle']})",
+        f"\\x1b[92m[ OK ]\\x1b[0m Role      -> {PROFILE['role']}",
+        f"\\x1b[92m[ OK ]\\x1b[0m Projects  -> {len(PROJECTS)} featured repositories indexed",
+        f"\\x1b[92m[ OK ]\\x1b[0m GitHub    -> {stats['commits']} commits | {stats['stars']} stars | Rank {stats['rank']}",
+    ]
+    for idx, line in enumerate(boot_lines, start=6):
+        t.gen_text(line, row_num=idx)
+        t.clone_frame(3)
+
+    t.gen_prompt(row_num=12)
+    t.gen_typing_text(f"./launch_portfolio.sh --user={PROFILE['handle']}", row_num=12, contin=True)
+    t.clone_frame(10)
+
+
+def scene_matrix_rain(t: gifos.Terminal) -> None:
+    """Scene: Matrix Digital Rain (inspired by cmatrix)."""
+    t.clear_frame()
+    glyphs = "0123456789ABCDEF#$%&@*"
+    cols = 68
+    drops = [random.randint(0, 14) for _ in range(cols)]
+
+    for frame in range(18):
+        t.clear_frame()
+        for row in range(1, 15):
+            chars = []
+            for col in range(cols):
+                dist = (drops[col] + frame) % 18 - row
+                if dist == 0:
+                    chars.append(f"\\x1b[97m{random.choice(glyphs)}\\x1b[0m")
+                elif 0 < dist < 5:
+                    chars.append(f"\\x1b[92m{random.choice(glyphs)}\\x1b[0m")
+                else:
+                    chars.append(" ")
+            t.gen_text("".join(chars), row_num=row)
+        t.clone_frame(1)
+
+    t.gen_text(f"\\x1b[1;96m    >>> {PROFILE['full_name'].upper()} — {PROFILE['role']} <<<\\x1b[0m", row_num=7)
+    t.gen_text(f"\\x1b[97m    {PROFILE['portfolio_url']}  |  {PROFILE['email']}\\x1b[0m", row_num=9)
+    t.clone_frame(16)
+
+
+def scene_cipher_scramble(t: gifos.Terminal) -> None:
+    """Scene: Sneakers Cipher Decode (inspired by no-more-secrets & gifos.effects)."""
+    t.clear_frame()
+    t.gen_prompt(row_num=1)
+    t.gen_typing_text("cat portfolio.manifest | nms -a", row_num=1, contin=True)
+
+    manifest_lines = [
+        f"IDENTITY   : {PROFILE['full_name']} ({PROFILE['location']})",
+        f"DISCIPLINE : {PROFILE['role']}",
+        f"MISSION    : {PROFILE['tagline'][:64]}",
+        f"EDUCATION  : {PROFILE['education']}",
+        f"FOCUS      : {' | '.join(PROFILE['focus_areas'])}",
+    ]
+    for i, proj in enumerate(PROJECTS[:3], start=1):
+        manifest_lines.append(f"PROJECT 0{i} : {proj['name']} — {proj['stack']}")
+
+    try:
+        gifos.effects.text_scramble_effect_lines(
+            t,
+            "\n".join(manifest_lines),
+            3,
+            include_symbols=True,
+        )
+    except Exception:
+        for idx, line in enumerate(manifest_lines, start=3):
+            t.gen_text(f"\\x1b[96m{line}\\x1b[0m", row_num=idx)
+            t.clone_frame(2)
+
+    t.clone_frame(18)
+
+
+def scene_neofetch_card(t: gifos.Terminal, stats: dict) -> None:
+    """Scene: Neofetch Identity Card (inspired by neofetch / fastfetch)."""
+    t.clear_frame()
+    t.gen_prompt(row_num=1)
+    t.gen_typing_text("fastfetch --profile", row_num=1, contin=True)
+
+    initials = "".join(p[0] for p in PROFILE["full_name"].split()[:2]).upper() or "SR"
+    top_stack = ", ".join(item for g in SKILLS for item in g["items"])[:42]
+
+    rows = [
+        (f"  +-----------------+   ", f"\\x1b[1;96m{PROFILE['handle']}@github\\x1b[0m"),
+        (f"  |   ___________   |   ", "-------------------------------"),
+        (f"  |  |           |  |   ", f"\\x1b[94mName     :\\x1b[0m {PROFILE['full_name']}"),
+        (f"  |  |  [ {initials:<2} ]   |  |   ", f"\\x1b[94mRole     :\\x1b[0m {PROFILE['role'][:38]}"),
+        (f"  |  |  > dev.sh |  |   ", f"\\x1b[94mLocation :\\x1b[0m {PROFILE['location']}"),
+        (f"  |  |___________|  |   ", f"\\x1b[94mEmail    :\\x1b[0m {PROFILE['email']}"),
+        (f"  +--------+--------+   ", f"\\x1b[94mPortfolio:\\x1b[0m {PROFILE['portfolio_url']}"),
+        (f"       ====+====        ", f"\\x1b[94mStack    :\\x1b[0m {top_stack}"),
+        (f"                        ", f"\\x1b[94mGitHub   :\\x1b[0m {stats['commits']} commits | {stats['stars']} stars | Rank {stats['rank']}"),
+    ]
+
+    for idx, (art, spec) in enumerate(rows, start=3):
+        t.gen_text(f"\\x1b[96m{art}\\x1b[0m{spec}", row_num=idx)
+        t.clone_frame(2)
+
+    t.clone_frame(24)
+
+
+def scene_ascii_donut(t: gifos.Terminal) -> None:
+    """Scene: Spinning 3D ASCII Torus (inspired by Andy Sloane's donut.c)."""
+    lum = ".,-~:;=!*#$@"
+    cols, rows = 34, 14
+
+    for step in range(18):
+        t.clear_frame()
+        t.gen_text("\\x1b[90m./donut.c --render-ascii | Featured Engineering Works\\x1b[0m", row_num=1)
+        A = step * 0.28
+        B = step * 0.16
+        zbuf = [0.0] * (cols * rows)
+        buf = [" "] * (cols * rows)
+        cosA, sinA, cosB, sinB = math.cos(A), math.sin(A), math.cos(B), math.sin(B)
+
+        theta = 0.0
+        while theta < 6.28:
+            cost, sint = math.cos(theta), math.sin(theta)
+            phi = 0.0
+            while phi < 6.28:
+                cosp, sinp = math.cos(phi), math.sin(phi)
+                cx, cy = 2.0 + cost, sint
+                x = cx * (cosB * cosp + sinA * sinB * sinp) - cy * cosA * sinB
+                y = cx * (sinB * cosp - sinA * cosB * sinp) + cy * cosA * cosB
+                z = 5.0 + cosA * cx * sinp + cy * sinA
+                ooz = 1.0 / z
+                xp = int(cols / 2 + 15 * ooz * x)
+                yp = int(rows / 2 - 7 * ooz * y)
+                L = cosp * cost * sinB - cosA * cost * sinp - sinA * sint + cosB * (cosA * sint - cost * sinA * sinp)
+                if 0 <= xp < cols and 0 <= yp < rows and L > 0:
+                    idx = xp + cols * yp
+                    if ooz > zbuf[idx]:
+                        zbuf[idx] = ooz
+                        buf[idx] = lum[min(len(lum) - 1, int(L * 8))]
+                phi += 0.12
+            theta += 0.25
+
+        for r in range(rows):
+            donut_line = "".join(buf[r * cols : (r + 1) * cols])
+            proj_note = ""
+            if r == 2:
+                proj_note = "  SELECTED PROJECTS"
+            elif r in (4, 7, 10):
+                p_idx = (r - 4) // 3
+                if p_idx < len(PROJECTS):
+                    proj_note = f"  0{p_idx + 1}. {PROJECTS[p_idx]['name'][:28]}"
+            elif r in (5, 8, 11):
+                p_idx = (r - 5) // 3
+                if p_idx < len(PROJECTS):
+                    proj_note = f"      {PROJECTS[p_idx]['stack'][:28]}"
+            t.gen_text(f"\\x1b[96m{donut_line}\\x1b[0m\\x1b[97m{proj_note}\\x1b[0m", row_num=r + 2)
+        t.clone_frame(1)
+
+
+def scene_cava_bars(t: gifos.Terminal) -> None:
+    """Scene: Spectrum Skill Visualizer (inspired by cava audio visualizer)."""
+    blocks = " .:-=+*#%@"
+    for frame in range(16):
+        t.clear_frame()
+        t.gen_text(f"\\x1b[96mcava --profile-stack | {PROFILE['full_name']}\\x1b[0m", row_num=1)
+        for idx, skill in enumerate(SKILLS[:4], start=3):
+            filled = int(skill["level"] / 5)
+            bar = "#" * filled + "-" * (20 - filled)
+            t.gen_text(
+                f"\\x1b[97m{skill['category']:<15}\\x1b[0m \\x1b[92m[{bar}]\\x1b[0m {skill['level']}%",
+                row_num=idx,
+            )
+
+        wave_line = "".join(
+            blocks[int((math.sin(frame * 0.55 + i * 0.35) * 0.5 + 0.5) * (len(blocks) - 1))]
+            for i in range(60)
+        )
+        t.gen_text(f"\\x1b[94m{wave_line}\\x1b[0m", row_num=11)
+        t.gen_text(f"\\x1b[96m{wave_line[::-1]}\\x1b[0m", row_num=12)
+        t.clone_frame(2)
+
+
+def scene_pipes_outro(t: gifos.Terminal) -> None:
+    """Scene: Box-Drawing Pipes Outro (inspired by pipes.sh)."""
+    t.clear_frame()
+    border = "=" * 62
+    t.gen_text(f"\\x1b[96m+{border}+\\x1b[0m", row_num=2)
+    t.gen_text(f"\\x1b[96m|\\x1b[0m{'OPEN FOR COLLABORATION & ENGINEERING ROLES':^62}\\x1b[96m|\\x1b[0m", row_num=4)
+    t.gen_text(f"\\x1b[96m|\\x1b[0m\\x1b[1;97m{PROFILE['full_name']:^62}\\x1b[0m\\x1b[96m|\\x1b[0m", row_num=6)
+    t.gen_text(f"\\x1b[96m|\\x1b[0m\\x1b[94m{('Portfolio : ' + PROFILE['portfolio_url']):^62}\\x1b[0m\\x1b[96m|\\x1b[0m", row_num=8)
+    t.gen_text(f"\\x1b[96m|\\x1b[0m\\x1b[92m{('Email     : ' + PROFILE['email']):^62}\\x1b[0m\\x1b[96m|\\x1b[0m", row_num=9)
+    t.gen_text(f"\\x1b[96m|\\x1b[0m\\x1b[95m{('GitHub    : github.com/' + GITHUB_USERNAME):^62}\\x1b[0m\\x1b[96m|\\x1b[0m", row_num=10)
+    t.gen_text(f"\\x1b[96m+{border}+\\x1b[0m", row_num=12)
+    t.clone_frame(26)
+
+
+def main() -> None:
+    stats = fetch_live_github_stats(GITHUB_USERNAME)
+    t = gifos.Terminal(width=WIDTH, height=HEIGHT, xpad=18, ypad=18)
+    t.set_fps(FPS)
+    t.set_prompt(f"\\x1b[96m{PROFILE['handle']}@{PROFILE['prompt_host']}\\x1b[0m:\\x1b[94m~\\x1b[0m$ ")
+    t.toggle_show_cursor(${config.showCursor ? 'True' : 'False'})
+
+${sceneCalls}
+
+    t.gen_gif()
+    print(f"Generated output.gif for @{GITHUB_USERNAME} (theme={THEME})")
+
+
+if __name__ == "__main__":
+    main()
+`;
+}
+
+export function generateGitHubWorkflowYaml(
+  portfolio: PortfolioData,
+  config: StudioConfig
+): string {
+  const theme = TERMINAL_THEMES.find((t) => t.id === config.theme) ?? TERMINAL_THEMES[0];
+  return `name: Generate Custom Portfolio Terminal GIF
+
+on:
+  schedule:
+    # Runs automatically every day at 06:00 UTC to refresh GitHub stats
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "generate_custom_profile.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build-terminal-gif:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install gif-terminal dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install github-readme-terminal requests pillow
+
+      - name: Generate custom animated terminal GIF
+        env:
+          GH_TOKEN: \${{ secrets.GH_TOKEN || github.token }}
+          THEME: \${{ vars.THEME || '${theme.repoVar}' }}
+          WALLPAPER: \${{ vars.WALLPAPER || '' }}
+          GITHUB_REPOSITORY_OWNER: \${{ github.repository_owner }}
+        run: |
+          python generate_custom_profile.py
+
+      - name: Commit updated output.gif
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output.gif
+          git diff --cached --quiet || git commit -m "chore: refresh ${portfolio.handle} terminal profile GIF"
+          git push
+`;
+}
+
+export function generateReadmeEmbedSnippet(
+  portfolio: PortfolioData,
+  config: StudioConfig
+): string {
+  const theme = TERMINAL_THEMES.find((t) => t.id === config.theme) ?? TERMINAL_THEMES[0];
+  return `<!-- Animated Terminal Profile powered by ${SOURCE_REPO_URL} -->
+<p align="center">
+  <a href="${portfolio.portfolioUrl}">
+    <img
+      src="https://raw.githubusercontent.com/${portfolio.githubUsername}/gif-terminal/main/output.gif"
+      alt="${portfolio.fullName} — Animated Terminal Profile (${theme.name})"
+      width="820"
+    />
+  </a>
+</p>
+
+## Quick Setup in Your Fork of dbuzatto/gif-terminal
+
+1. Fork **${SOURCE_REPO_URL}** to \`github.com/${portfolio.githubUsername}/gif-terminal\`.
+2. Add \`generate_custom_profile.py\` to the root of your fork.
+3. Add \`.github/workflows/generate-custom.yml\` inside \`.github/workflows/\`.
+4. Go to **Settings -> Secrets and variables -> Actions**:
+   - Add Secret \`GH_TOKEN\` (Personal Access Token with \`read:user\` scope).
+   - Optionally add Variable \`THEME\` = \`${theme.repoVar}\`.
+5. Open the **Actions** tab, select **Generate Custom Portfolio Terminal GIF**, and click **Run workflow**.
+6. Paste the \`<img>\` snippet above into your \`${portfolio.githubUsername}/${portfolio.githubUsername}/README.md\`.
+`;
+}
