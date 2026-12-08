@@ -19,7 +19,6 @@ import {
   generateCustomPythonScript,
   generateGitHubProfileReadme,
   generateGitHubWorkflowYaml,
-  generateSnakeWorkflowYaml,
   HERO_CODER_GIFS,
   README_MEDIA,
 } from '../engine/repoGenerator';
@@ -32,7 +31,7 @@ interface RepoFilesPanelProps {
   onOpenStage?: () => void;
 }
 
-type FileTabId = 'profile-readme' | 'snake' | 'python' | 'workflow';
+type FileTabId = 'profile-readme' | 'python' | 'workflow';
 
 export function RepoFilesPanel({
   portfolio,
@@ -64,21 +63,12 @@ export function RepoFilesPanel({
         filename: 'README.md',
         path: `${portfolio.githubUsername}/${portfolio.githubUsername}/README.md`,
         mime: 'text/markdown',
-        summary: `Ultra-animated GitHub Profile README built from ${PORTFOLIO_SOURCE_REPO_SHORT} opening with a moving coder at PC + animated sections.`,
+        summary: `Animated GitHub Profile README built from ${PORTFOLIO_SOURCE_REPO_SHORT} with large live SVGs and college student coding animation.`,
         content: generateGitHubProfileReadme(
           portfolio,
           config,
           selectedHeroGif.url
         ),
-      },
-      snake: {
-        id: 'snake' as const,
-        filename: 'snake.yml',
-        path: '.github/workflows/snake.yml',
-        mime: 'text/yaml',
-        summary:
-          'Platane/snk GitHub Action that generates the animated snake eating your commit squares daily.',
-        content: generateSnakeWorkflowYaml(portfolio),
       },
       python: {
         id: 'python' as const,
@@ -140,10 +130,10 @@ export function RepoFilesPanel({
             Animated GitHub Profile README.md
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-[#475467]">
-            Opens with a moving developer-at-computer animation, 3D waving hand,
-            animated typewriter banner, AI neural visuals, floating tech stack,
-            live <span className="font-mono text-xs text-[#101828]">@{portfolio.githubUsername}</span>{' '}
-            analytics, and Platane contribution snake.
+            Opens with a large waving SVG header, lean college student coding animation,
+            animated typewriter banner, AI neural visuals, floating tech stack, and
+            verified awards &amp; credentials for{' '}
+            <span className="font-mono text-xs text-[#101828]">@{portfolio.githubUsername}</span>.
           </p>
         </div>
 
@@ -284,9 +274,9 @@ export function RepoFilesPanel({
 
         {showVisualPreview ? (
           <div className="bg-[#0D1117] px-5 py-7 text-[#E6EDF3] sm:px-9">
-            <div className="mx-auto max-w-4xl space-y-7">
-              {/* 1. Live Animated Capsule Render Hero Wave */}
-              <div className="overflow-hidden rounded-lg">
+            <div className="mx-auto max-w-5xl space-y-8">
+              {/* 1. Cinema-Scale Live Animated Capsule Render Hero Wave */}
+              <div className="overflow-hidden rounded-xl">
                 <img
                   src={svgs.capsuleHeader}
                   alt={`${portfolio.fullName} Animated Header`}
@@ -294,7 +284,7 @@ export function RepoFilesPanel({
                 />
               </div>
 
-              {/* 2. Opening Moving Coder at Computer GIF */}
+              {/* 2. Opening College Student Coding GIF */}
               <div className="flex flex-col items-center gap-4">
                 <a
                   href={portfolio.portfolioUrl}
@@ -304,8 +294,8 @@ export function RepoFilesPanel({
                 >
                   <img
                     src={selectedHeroGif.url}
-                    alt="Animated developer working on computer"
-                    className="w-full max-w-[460px] h-auto block"
+                    alt="Simple lean college student coding on laptop"
+                    className="w-full max-w-[420px] h-auto block"
                   />
                 </a>
 
@@ -313,23 +303,23 @@ export function RepoFilesPanel({
                   <img
                     src={README_MEDIA.waveEmoji}
                     alt="Waving hand"
-                    className="h-8 w-8 object-contain"
+                    className="h-9 w-9 object-contain"
                   />
                   <span>Hi there, I&apos;m {portfolio.fullName}!</span>
                   <img
                     src={README_MEDIA.manTechEmoji}
                     alt="Man technologist"
-                    className="h-8 w-8 object-contain"
+                    className="h-9 w-9 object-contain"
                   />
                 </h2>
               </div>
 
-              {/* 3. Live Animated Typewriter SVG */}
+              {/* 4. Large Live Animated Typewriter SVG */}
               <div className="flex justify-center">
                 <img
                   src={svgs.typingSvg}
                   alt="Animated Typing Headline"
-                  className="max-w-full h-auto"
+                  className="w-full max-w-[960px] h-auto"
                 />
               </div>
 
@@ -504,12 +494,12 @@ export function RepoFilesPanel({
                   <img
                     src={README_MEDIA.mindSphereGif}
                     alt="Animated AI MindSphere neural visualization"
-                    className="w-full max-w-[340px] rounded-xl border border-[#30363D]"
+                    className="w-full max-w-[360px] rounded-xl border border-[#30363D]"
                   />
                   <img
                     src={README_MEDIA.multiScreenGif}
                     alt="Animated multi-screen engineering analysis"
-                    className="w-full max-w-[340px] rounded-xl border border-[#30363D]"
+                    className="w-full max-w-[360px] rounded-xl border border-[#30363D]"
                   />
                 </div>
 
@@ -593,7 +583,7 @@ export function RepoFilesPanel({
                   <img
                     src={svgs.skillIcons}
                     alt="Core Technology Icons"
-                    className="max-w-full h-auto"
+                    className="w-full max-w-[620px] h-auto"
                   />
                 </div>
 
@@ -712,82 +702,7 @@ export function RepoFilesPanel({
                 />
               </div>
 
-              {/* 10. Live GitHub Analytics & 3D Stats GIF */}
-              <div className="space-y-5">
-                <h2 className="flex items-center gap-2 text-lg font-bold text-white border-b border-[#21262D] pb-2">
-                  <img
-                    src={README_MEDIA.rocketGif}
-                    alt=""
-                    className="h-7 w-7 object-contain"
-                  />
-                  <span>Live GitHub Analytics &amp; Contribution Activity</span>
-                </h2>
-
-                <div className="flex justify-center">
-                  <img
-                    src={README_MEDIA.stats3dGif}
-                    alt="Animated 3D statistics visual"
-                    className="w-full max-w-[300px] rounded-xl border border-[#30363D]"
-                  />
-                </div>
-
-                <div className="flex justify-center">
-                  <img
-                    src={svgs.profileDetailsCard}
-                    alt={`${portfolio.fullName} GitHub Profile Summary & Activity`}
-                    className="w-full max-w-3xl h-auto rounded-lg"
-                  />
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-3 items-center justify-items-center">
-                  <img
-                    src={svgs.statsCard}
-                    alt="GitHub Stats"
-                    className="w-full max-w-[280px] h-auto rounded-lg"
-                  />
-                  <img
-                    src={svgs.reposLangCard}
-                    alt="Repos per Language"
-                    className="w-full max-w-[280px] h-auto rounded-lg"
-                  />
-                  <img
-                    src={svgs.productiveTimeCard}
-                    alt="Productive Time (IST)"
-                    className="w-full max-w-[280px] h-auto rounded-lg"
-                  />
-                </div>
-
-                <div className="flex justify-center">
-                  <img
-                    src={svgs.streakCard}
-                    alt={`${portfolio.fullName} GitHub Streak`}
-                    className="max-w-full h-auto rounded-lg"
-                  />
-                </div>
-
-                <div className="rounded-lg border border-dashed border-[#30363D] bg-[#161B22]/60 px-4 py-3 text-center text-xs text-[#8B949E]">
-                  🐍 <strong className="text-slate-200">Contribution Snake Animation</strong>{' '}
-                  is embedded in <span className="font-mono text-[#79C0FF]">README.md</span> — add{' '}
-                  <button
-                    type="button"
-                    onClick={() => setActiveFile('snake')}
-                    className="font-mono text-[#58A6FF] hover:underline cursor-pointer"
-                  >
-                    .github/workflows/snake.yml
-                  </button>{' '}
-                  to <span className="font-mono text-slate-300">{portfolio.githubUsername}/{portfolio.githubUsername}</span> to activate it automatically.
-                </div>
-
-                <div className="flex justify-center">
-                  <img
-                    src={svgs.quoteCard}
-                    alt="Dynamic Developer Quote"
-                    className="max-w-full h-auto rounded-lg"
-                  />
-                </div>
-              </div>
-
-              {/* 11. Animated Waving Footer */}
+              {/* Animated Waving Footer */}
               <div className="space-y-3 pt-2 text-center">
                 <p className="text-xs text-[#8B949E]">
                   Crafted with code &amp; curiosity by{' '}
@@ -868,12 +783,12 @@ export function RepoFilesPanel({
 
         <div className="rounded-xl border border-[#E4E7EC] bg-white p-5 space-y-1.5">
           <h3 className="text-sm font-semibold text-[#101828]">
-            02. Enable Contribution Snake
+            02. Customize &amp; Sync Details
           </h3>
           <p className="text-xs leading-relaxed text-[#475467]">
-            Add <span className="font-mono text-[#101828]">.github/workflows/snake.yml</span>{' '}
-            to your profile repo and run it once from the Actions tab to animate the
-            snake eating your commits.
+            Switch the opening lean college student animation above or edit your projects,
+            awards, and skills in <span className="font-mono text-[#101828]">Portfolio Data</span>{' '}
+            to regenerate the Markdown instantly.
           </p>
         </div>
 

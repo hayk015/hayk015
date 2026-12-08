@@ -626,11 +626,11 @@ export function buildProfileSvgUrls(portfolio: PortfolioData) {
     .join(';');
 
   return {
-    capsuleHeader: `https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=210&section=header&text=${nameEnc}&fontSize=52&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=${roleEnc}&descAlignY=62&descSize=17`,
-    capsuleFooter: `https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:1D4ED8,100:0F172A&height=115&section=footer&animation=twinkling`,
-    typingSvg: `https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=780&height=48&lines=${typingLines}`,
+    capsuleHeader: `https://capsule-render.vercel.app/api?type=waving&color=0:0B1120,35:1D4ED8,70:0284C7,100:06B6D4&height=280&section=header&text=${nameEnc}&fontSize=66&fontColor=ffffff&stroke=38BDF8&strokeWidth=1&animation=twinkling&fontAlignY=40&desc=${roleEnc}&descAlignY=63&descSize=22`,
+    capsuleFooter: `https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,35:0284C7,70:1D4ED8,100:0B1120&height=150&section=footer&animation=twinkling`,
+    typingSvg: `https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=26&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=960&height=66&lines=${typingLines}`,
     profileViews: `https://komarev.com/ghpvc/?username=${encodeURIComponent(ghUser)}&label=PROFILE+VIEWS&color=2563EB&style=for-the-badge`,
-    skillIcons: `https://skillicons.dev/icons?i=py,ts,nextjs,react,fastapi,nodejs,java,postgres,figma,git,github,linux&perline=12&theme=dark`,
+    skillIcons: `https://skillicons.dev/icons?i=py,ts,nextjs,react,fastapi,nodejs,java,postgres,figma,git,github,linux&perline=6&theme=dark`,
     profileDetailsCard: `https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=${encodeURIComponent(ghUser)}&theme=tokyonight`,
     statsCard: `https://github-profile-summary-cards.vercel.app/api/cards/stats?username=${encodeURIComponent(ghUser)}&theme=tokyonight`,
     reposLangCard: `https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=${encodeURIComponent(ghUser)}&theme=tokyonight`,
@@ -764,12 +764,12 @@ export function generateGitHubProfileReadme(
   return `<!-- Ultra-Animated GitHub Profile README for ${portfolio.fullName} (@${ghUser}) -->
 <!-- Portfolio Details Synced From: https://github.com/${ghUser}/portfolio -->
 
-<!-- 1. Animated Waving Gradient Hero Header -->
+<!-- 1. Cinema-Scale Animated Waving Gradient Hero SVG -->
 <p align="center">
   <img src="${svgs.capsuleHeader}" width="100%" alt="${portfolio.fullName} Animated Header" />
 </p>
 
-<!-- 2. Opening College Student Coding Animation -->
+<!-- 2. Opening College Student Coding GIF -->
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
     <img src="${heroCoderGifUrl}" width="420" alt="Simple lean college student coding on laptop" />
@@ -777,19 +777,19 @@ export function generateGitHubProfileReadme(
 </p>
 
 <h2 align="center">
-  <img src="${README_MEDIA.waveEmoji}" width="32" alt="Waving hand" />
+  <img src="${README_MEDIA.waveEmoji}" width="34" alt="Waving hand" />
   Hi there, I'm ${portfolio.fullName}!
-  <img src="${README_MEDIA.manTechEmoji}" width="32" alt="Man technologist" />
+  <img src="${README_MEDIA.manTechEmoji}" width="34" alt="Man technologist" />
 </h2>
 
-<!-- 3. Live Animated Typewriter Intro -->
+<!-- 4. Large Live Animated Typewriter SVG -->
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
-    <img src="${svgs.typingSvg}" alt="Animated Typing Headline" />
+    <img src="${svgs.typingSvg}" width="100%" alt="Animated Typing Headline" />
   </a>
 </p>
 
-<!-- 4. Quick Action & Live Visitor Counter Badges -->
+<!-- 5. Quick Action & Live Visitor Counter Badges -->
 <p align="center">
   ${socialBadges}
 </p>
@@ -799,13 +799,13 @@ export function generateGitHubProfileReadme(
   <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
 </p>
 
-<!-- 5. Animated Terminal Profile Reel (powered by ${SOURCE_REPO_URL}) -->
+<!-- 6. Animated Terminal Profile Reel (powered by ${SOURCE_REPO_URL}) -->
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
     <img
       src="https://raw.githubusercontent.com/${ghUser}/gif-terminal/main/output.gif"
       alt="${portfolio.fullName} — Animated Terminal Profile (${theme.name})"
-      width="820"
+      width="920"
     />
   </a>
 </p>
@@ -837,9 +837,9 @@ export function generateGitHubProfileReadme(
 ## <img src="${README_MEDIA.laptopEmoji}" width="30" /> Featured Systems & Projects
 
 <p align="center">
-  <img src="${README_MEDIA.mindSphereGif}" width="340" alt="Animated AI MindSphere neural visualization" />
+  <img src="${README_MEDIA.mindSphereGif}" width="360" alt="Animated AI MindSphere neural visualization" />
   &nbsp;&nbsp;
-  <img src="${README_MEDIA.multiScreenGif}" width="340" alt="Animated multi-screen engineering analysis" />
+  <img src="${README_MEDIA.multiScreenGif}" width="360" alt="Animated multi-screen engineering analysis" />
 </p>
 
 | # | Project | Overview | Tech Stack | Link |
@@ -858,7 +858,7 @@ ${projectRows}
 
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
-    <img src="${svgs.skillIcons}" alt="Core Technology Icons" />
+    <img src="${svgs.skillIcons}" width="620" alt="Core Technology Icons" />
   </a>
 </p>
 
@@ -893,41 +893,7 @@ ${certsBlock}
 <br clear="right" />
 
 <p align="center">
-  <img src="${README_MEDIA.pacmanDividerGif}" width="460" alt="Animated Pac-Man divider" />
-</p>
-
-## <img src="${README_MEDIA.rocketGif}" width="30" /> Live GitHub Analytics & Contribution Activity
-
-<p align="center">
-  <img src="${README_MEDIA.stats3dGif}" width="300" alt="Animated 3D statistics visual" />
-</p>
-
-<p align="center">
-  <img src="${svgs.profileDetailsCard}" width="100%" alt="${portfolio.fullName} GitHub Profile Summary & Activity" />
-</p>
-
-<p align="center">
-  <img height="175" src="${svgs.statsCard}" alt="GitHub Stats" />
-  <img height="175" src="${svgs.reposLangCard}" alt="Repos per Language" />
-  <img height="175" src="${svgs.productiveTimeCard}" alt="Productive Time (IST)" />
-</p>
-
-<p align="center">
-  <img src="${svgs.streakCard}" alt="${portfolio.fullName} GitHub Streak" />
-</p>
-
-<!-- Contribution Snake Animation (enable via .github/workflows/snake.yml) -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="${svgs.snakeDark}" />
-    <source media="(prefers-color-scheme: light)" srcset="${svgs.snakeLight}" />
-    <img alt="GitHub Contribution Snake Animation" src="${svgs.snakeDark}" />
-  </picture>
-</p>
-
-<!-- Dynamic Developer Quote -->
-<p align="center">
-  <img src="${svgs.quoteCard}" alt="Dynamic Developer Quote" />
+  <img src="${README_MEDIA.pacmanDividerGif}" width="520" alt="Animated Pac-Man divider" />
 </p>
 
 <!-- Animated Waving Footer -->

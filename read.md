@@ -2,12 +2,12 @@
 <!-- Portfolio Details Synced From: https://github.com/hayk015/portfolio -->
 <!-- Rename to README.md when uploading to github.com/hayk015/hayk015 -->
 
-<!-- 1. Animated Waving Gradient Hero Header -->
+<!-- 1. Cinema-Scale Animated Waving Gradient Hero SVG -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=210&section=header&text=Hayakreev%20Raja&fontSize=52&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=AI%20%2B%20ML%20Systems%20Engineer%20%7C%20Knowledge%20Graphs%20%7C%20UI%2FUX&descAlignY=62&descSize=17" width="100%" alt="Hayakreev Raja Animated Header" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1120,35:1D4ED8,70:0284C7,100:06B6D4&height=280&section=header&text=Hayakreev%20Raja&fontSize=66&fontColor=ffffff&stroke=38BDF8&strokeWidth=1&animation=twinkling&fontAlignY=40&desc=AI%20%2B%20ML%20Systems%20Engineer%20%7C%20Knowledge%20Graphs%20%7C%20UI%2FUX&descAlignY=63&descSize=22" width="100%" alt="Hayakreev Raja Animated Header" />
 </p>
 
-<!-- 2. Opening College Student Coding Animation -->
+<!-- 2. Opening College Student Coding GIF -->
 <p align="center">
   <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app">
     <img src="https://raw.githubusercontent.com/TheDudeThatCode/TheDudeThatCode/master/Assets/Developer.gif" width="420" alt="Simple lean college student coding on laptop" />
@@ -15,15 +15,15 @@
 </p>
 
 <h2 align="center">
-  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand.png" width="32" alt="Waving hand" />
+  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand.png" width="34" alt="Waving hand" />
   Hi there, I'm Hayakreev Raja!
-  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Man%20Technologist.png" width="32" alt="Man technologist" />
+  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Man%20Technologist.png" width="34" alt="Man technologist" />
 </h2>
 
-<!-- 3. Live Animated Typewriter Intro -->
+<!-- 3. Large Live Animated Typewriter SVG -->
 <p align="center">
   <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=780&height=48&lines=M.Sc+AI+%2B+ML+%C2%B7+CIT+Coimbatore+(9.2+CGPA);Building+Traceable+AI+Engines+%2B+Knowledge+Graphs;Creator+of+TRACE+%2B+EchoHive;Open+to+AI%2FML+Internships+%2B+Research+Collaborations" alt="Animated Typing Headline" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=26&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=960&height=66&lines=M.Sc+AI+%2B+ML+%C2%B7+CIT+Coimbatore+(9.2+CGPA);Building+Traceable+AI+Engines+%2B+Knowledge+Graphs;Creator+of+TRACE+%2B+EchoHive;Open+to+AI%2FML+Internships+%2B+Research+Collaborations" width="100%" alt="Animated Typing Headline" />
   </a>
 </p>
 
@@ -47,7 +47,7 @@
     <img
       src="https://raw.githubusercontent.com/hayk015/gif-terminal/main/output.gif"
       alt="Hayakreev Raja — Animated Terminal Profile (macOS Liquid Glass)"
-      width="820"
+      width="920"
     />
   </a>
 </p>
@@ -79,9 +79,9 @@
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" width="30" /> Featured Systems & Projects
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212749726-d36b8253-74bb-4509-870d-e29ed3b8ff4a.gif" width="340" alt="Animated AI MindSphere neural visualization" />
+  <img src="https://user-images.githubusercontent.com/74038190/212749726-d36b8253-74bb-4509-870d-e29ed3b8ff4a.gif" width="360" alt="Animated AI MindSphere neural visualization" />
   &nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212750147-854a394f-fee9-4080-9770-78a4b7ece53f.gif" width="340" alt="Animated multi-screen engineering analysis" />
+  <img src="https://user-images.githubusercontent.com/74038190/212750147-854a394f-fee9-4080-9770-78a4b7ece53f.gif" width="360" alt="Animated multi-screen engineering analysis" />
 </p>
 
 | # | Project | Overview | Tech Stack | Link |
@@ -103,7 +103,7 @@
 
 <p align="center">
   <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app">
-    <img src="https://skillicons.dev/icons?i=py,ts,nextjs,react,fastapi,nodejs,java,postgres,figma,git,github,linux&perline=12&theme=dark" alt="Core Technology Icons" />
+    <img src="https://skillicons.dev/icons?i=py,ts,nextjs,react,fastapi,nodejs,java,postgres,figma,git,github,linux&perline=6&theme=dark" width="620" alt="Core Technology Icons" />
   </a>
 </p>
 
@@ -144,41 +144,7 @@
 <br clear="right" />
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="460" alt="Animated Pac-Man divider" />
-</p>
-
-## <img src="https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif" width="30" /> Live GitHub Analytics & Contribution Activity
-
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/221352987-68da234d-4d62-4e9d-9d7f-098dc657c2dc.gif" width="300" alt="Animated 3D statistics visual" />
-</p>
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hayk015&theme=tokyonight" width="100%" alt="Hayakreev Raja GitHub Profile Summary & Activity" />
-</p>
-
-<p align="center">
-  <img height="175" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=hayk015&theme=tokyonight" alt="GitHub Stats" />
-  <img height="175" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hayk015&theme=tokyonight" alt="Repos per Language" />
-  <img height="175" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hayk015&theme=tokyonight&utcOffset=5.5" alt="Productive Time (IST)" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=hayk015&theme=tokyonight&hide_border=true" alt="Hayakreev Raja GitHub Streak" />
-</p>
-
-<!-- Contribution Snake Animation (enable via .github/workflows/snake.yml) -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hayk015/hayk015/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hayk015/hayk015/output/github-snake.svg" />
-    <img alt="GitHub Contribution Snake Animation" src="https://raw.githubusercontent.com/hayk015/hayk015/output/github-snake-dark.svg" />
-  </picture>
-</p>
-
-<!-- Dynamic Developer Quote -->
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dynamic Developer Quote" />
+  <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="520" alt="Animated Pac-Man divider" />
 </p>
 
 <!-- Animated Waving Footer -->
@@ -187,5 +153,5 @@
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:1D4ED8,100:0F172A&height=115&section=footer&animation=twinkling" width="100%" alt="Animated Footer Wave" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,35:0284C7,70:1D4ED8,100:0B1120&height=150&section=footer&animation=twinkling" width="100%" alt="Animated Footer Wave" />
 </p>
