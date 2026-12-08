@@ -512,6 +512,108 @@ function makeTechBadge(item: string): string {
   return `![${item}](https://img.shields.io/badge/${label}-${meta.color}?style=flat-square${logoPart})`;
 }
 
+export const README_MEDIA = {
+  neonDivider:
+    'https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif',
+  pulseDivider:
+    'https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif',
+  codingVibeGif:
+    'https://user-images.githubusercontent.com/74038190/212749447-bfb7e725-6987-49d9-ae85-2015e3e7cc41.gif',
+  codingPeaceGif:
+    'https://user-images.githubusercontent.com/74038190/212750999-42ff8a64-dad8-4772-9648-849968543991.gif',
+  skillsEmblemGif:
+    'https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif',
+  rocketGif:
+    'https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif',
+  pacmanDividerGif:
+    'https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif',
+  fireIcon:
+    'https://user-images.githubusercontent.com/74038190/216122041-518ac897-8d92-4c6b-9b3f-ca01dcaf38ee.png',
+  movingLogos: [
+    'https://user-images.githubusercontent.com/74038190/212257454-16e3712e-945a-4ca2-b238-408ad0bf87e6.gif',
+    'https://user-images.githubusercontent.com/74038190/212257472-08e52665-c503-4bd9-aa20-f5a4dae769b5.gif',
+    'https://user-images.githubusercontent.com/74038190/212257468-1e9a91f1-b626-4baa-b15d-5c385dfa7ed2.gif',
+    'https://user-images.githubusercontent.com/74038190/212257460-738ff738-247f-4445-a718-cdd0ca76e2db.gif',
+    'https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif',
+    'https://user-images.githubusercontent.com/74038190/212281763-e6ecd7ef-c4aa-45b6-a97c-f33f6bb592bd.gif',
+  ],
+} as const;
+
+export function buildProfileSvgUrls(portfolio: PortfolioData) {
+  const ghUser = portfolio.githubUsername || 'hayk015';
+  const nameEnc = encodeURIComponent(portfolio.fullName);
+  const roleEnc = encodeURIComponent(portfolio.role.replace(/·/g, '|'));
+
+  const typingLines = [
+    portfolio.education,
+    'Building Traceable AI Engines & Knowledge Graphs',
+    portfolio.projects[0]
+      ? `Creator of ${portfolio.projects[0].name.split('—')[0].trim()}${
+          portfolio.projects[1]
+            ? ` & ${portfolio.projects[1].name.split('—')[0].trim()}`
+            : ''
+        }`
+      : portfolio.role,
+    'Open to AI/ML Internships & Research Collaborations',
+  ]
+    .map((line) => encodeURIComponent(line).replace(/%20/g, '+'))
+    .join(';');
+
+  return {
+    capsuleHeader: `https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=210&section=header&text=${nameEnc}&fontSize=52&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=${roleEnc}&descAlignY=62&descSize=17`,
+    capsuleFooter: `https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:1D4ED8,100:0F172A&height=115&section=footer&animation=twinkling`,
+    typingSvg: `https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=780&height=48&lines=${typingLines}`,
+    profileViews: `https://komarev.com/ghpvc/?username=${encodeURIComponent(ghUser)}&label=PROFILE+VIEWS&color=2563EB&style=for-the-badge`,
+    skillIcons: `https://skillicons.dev/icons?i=py,ts,nextjs,react,fastapi,nodejs,java,postgres,figma,git,github,linux&perline=12&theme=dark`,
+    profileDetailsCard: `https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=${encodeURIComponent(ghUser)}&theme=tokyonight`,
+    statsCard: `https://github-profile-summary-cards.vercel.app/api/cards/stats?username=${encodeURIComponent(ghUser)}&theme=tokyonight`,
+    reposLangCard: `https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=${encodeURIComponent(ghUser)}&theme=tokyonight`,
+    productiveTimeCard: `https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=${encodeURIComponent(ghUser)}&theme=tokyonight&utcOffset=5.5`,
+    streakCard: `https://streak-stats.demolab.com?user=${encodeURIComponent(ghUser)}&theme=tokyonight&hide_border=true`,
+    quoteCard: `https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight`,
+    snakeDark: `https://raw.githubusercontent.com/${ghUser}/${ghUser}/output/github-snake-dark.svg`,
+    snakeLight: `https://raw.githubusercontent.com/${ghUser}/${ghUser}/output/github-snake.svg`,
+  };
+}
+
+export function generateSnakeWorkflowYaml(portfolio: PortfolioData): string {
+  return `name: Generate GitHub Contribution Snake
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC to animate ${portfolio.githubUsername}'s commit grid
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  generate-snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate github-contribution-grid-snake.svg
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: \${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Push snake SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+`;
+}
+
 export function generateGitHubProfileReadme(
   portfolio: PortfolioData,
   config: StudioConfig
@@ -519,6 +621,7 @@ export function generateGitHubProfileReadme(
   const theme = TERMINAL_THEMES.find((t) => t.id === config.theme) ?? TERMINAL_THEMES[0];
   const ghUser = portfolio.githubUsername || 'hayk015';
   const linkedinHref = portfolio.linkedinUrl?.trim();
+  const svgs = buildProfileSvgUrls(portfolio);
 
   const socialBadges = [
     `<a href="${portfolio.portfolioUrl}"><img src="https://img.shields.io/badge/Portfolio-Live_Site-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Portfolio" /></a>`,
@@ -529,6 +632,7 @@ export function generateGitHubProfileReadme(
       portfolio.email
     )}-111827?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>`,
     `<a href="https://github.com/${ghUser}/portfolio"><img src="https://img.shields.io/badge/Source-Portfolio_Repo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Portfolio Source Repo" /></a>`,
+    `<img src="${svgs.profileViews}" alt="Profile Views" />`,
   ]
     .filter(Boolean)
     .join('\n  ');
@@ -554,8 +658,17 @@ export function generateGitHubProfileReadme(
 
   const awardsBlock =
     portfolio.awards && portfolio.awards.length > 0
-      ? portfolio.awards.map((award) => `- **${award.split('—')[0]?.trim()}**${award.includes('—') ? ` — ${award.split('—').slice(1).join('—').trim()}` : ''}`).join('\n')
-      : '- Open to new engineering & research milestones.';
+      ? portfolio.awards
+          .map(
+            (award) =>
+              `- 🏆 **${award.split('—')[0]?.trim()}**${
+                award.includes('—')
+                  ? ` — ${award.split('—').slice(1).join('—').trim()}`
+                  : ''
+              }`
+          )
+          .join('\n')
+      : '- 🏆 Open to new engineering & research milestones.';
 
   const certsBlock =
     portfolio.certifications && portfolio.certifications.length > 0
@@ -563,18 +676,40 @@ export function generateGitHubProfileReadme(
           .map((cert) => {
             const [labelPart, urlPart] = cert.split('|').map((s) => s.trim());
             if (urlPart) {
-              return `- ${labelPart} — [Verify ↗](${urlPart})`;
+              return `- 🎓 ${labelPart} — [Verify ↗](${urlPart})`;
             }
-            return `- ${labelPart}`;
+            return `- 🎓 ${labelPart}`;
           })
           .join('\n')
       : '';
 
   const focusList = portfolio.focusAreas.map((area) => `\`${area}\``).join(' · ');
 
-  return `<!-- Profile README for ${portfolio.fullName} (@${ghUser}) -->
-<!-- Portfolio Source: https://github.com/${ghUser}/portfolio -->
+  const movingLogoStrip = README_MEDIA.movingLogos
+    .map((url) => `<img src="${url}" width="54" alt="Animated developer emblem" />`)
+    .join('&nbsp;&nbsp;');
 
+  return `<!-- Animated GitHub Profile README for ${portfolio.fullName} (@${ghUser}) -->
+<!-- Portfolio Details Synced From: https://github.com/${ghUser}/portfolio -->
+
+<!-- Animated Waving Gradient Hero Header -->
+<p align="center">
+  <img src="${svgs.capsuleHeader}" width="100%" alt="${portfolio.fullName} Animated Header" />
+</p>
+
+<!-- Live Animated Typewriter Intro -->
+<p align="center">
+  <a href="${portfolio.portfolioUrl}">
+    <img src="${svgs.typingSvg}" alt="Animated Typing Headline" />
+  </a>
+</p>
+
+<!-- Quick Action & Visitor Counter Badges -->
+<p align="center">
+  ${socialBadges}
+</p>
+
+<!-- Animated Terminal Profile Reel (powered by ${SOURCE_REPO_URL}) -->
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
     <img
@@ -585,92 +720,124 @@ export function generateGitHubProfileReadme(
   </a>
 </p>
 
-<h1 align="center">${portfolio.fullName}</h1>
-
+<!-- Animated Neon Divider -->
 <p align="center">
-  <strong>${portfolio.role}</strong><br />
-  <sub>${portfolio.education} &nbsp;&middot;&nbsp; ${portfolio.location}</sub>
+  <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
 </p>
 
-<p align="center">
-  ${socialBadges}
-</p>
+## <img src="${README_MEDIA.rocketGif}" width="32" /> About Me
 
----
-
-### About Me
+<img align="right" width="330" src="${README_MEDIA.codingVibeGif}" alt="Animated coding workspace" />
 
 > *${portfolio.tagline}*
 
-- **Academic Standing:** ${portfolio.education}
-- **Core Focus:** ${focusList}
-- **Current Status:** Open to **AI/ML Internships**, **Full-Stack Roles**, and **Applied Research Collaborations**
-- **Portfolio Website:** [${portfolio.portfolioUrl.replace(/^https?:\/\//, '')}](${portfolio.portfolioUrl})
-- **Reach Me:** [${portfolio.email}](mailto:${portfolio.email})
+- 🎓 **Education:** ${portfolio.education}
+- 📍 **Location:** ${portfolio.location}
+- 🧠 **Core Focus:** ${focusList}
+- 🚀 **Currently Building:** Traceable AI compliance engines, Neo4j/Cognee knowledge graphs & full-stack intelligent apps
+- 🤝 **Availability:** Open to **AI/ML Internships**, **Full-Stack Roles**, and **Applied Research Collaborations**
+- 🌐 **Live Portfolio:** [${portfolio.portfolioUrl.replace(/^https?:\/\//, '')}](${portfolio.portfolioUrl})
+- 📬 **Reach Me:** [${portfolio.email}](mailto:${portfolio.email})
 
----
+<br clear="right" />
 
-### Featured Systems & Projects
+<p align="center">
+  <img src="${README_MEDIA.pulseDivider}" width="100%" alt="Animated gradient pulse divider" />
+</p>
+
+## <img src="${README_MEDIA.fireIcon}" width="26" /> Featured Systems & Projects
 
 | # | Project | Overview | Tech Stack | Link |
 | :---: | :--- | :--- | :--- | :---: |
 ${projectRows}
 
----
+<p align="center">
+  <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
+</p>
 
-### Capabilities & Technical Stack
+## <img src="${README_MEDIA.skillsEmblemGif}" width="32" /> Capabilities & Animated Tech Stack
+
+<p align="center">
+  <a href="${portfolio.portfolioUrl}">
+    <img src="${svgs.skillIcons}" alt="Core Technology Icons" />
+  </a>
+</p>
+
+<p align="center">
+  ${movingLogoStrip}
+</p>
 
 | Domain | Technologies |
 | :--- | :--- |
 ${skillRows}
 
----
+<p align="center">
+  <img src="${README_MEDIA.pulseDivider}" width="100%" alt="Animated gradient pulse divider" />
+</p>
 
-### Honours & Recognition
+## 🏆 Honours & Verified Credentials
+
+<img align="right" width="270" src="${README_MEDIA.codingPeaceGif}" alt="Animated developer illustration" />
+
+### Awards & Recognition
 
 ${awardsBlock}
 
 ${
   certsBlock
-    ? `---
-
-### Verified Credentials
+    ? `### Verified Certifications
 
 ${certsBlock}
 `
     : ''
 }
----
-
-### GitHub Telemetry
+<br clear="right" />
 
 <p align="center">
-  <img
-    height="168"
-    src="https://github-readme-stats.vercel.app/api?username=${ghUser}&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=60A5FA&icon_color=38BDF8&text_color=E6EDF3"
-    alt="${portfolio.fullName} GitHub Stats"
-  />
-  <img
-    height="168"
-    src="https://github-readme-stats.vercel.app/api/top-langs/?username=${ghUser}&layout=compact&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=60A5FA&text_color=E6EDF3"
-    alt="${portfolio.fullName} Top Languages"
-  />
+  <img src="${README_MEDIA.pacmanDividerGif}" width="460" alt="Animated Pac-Man divider" />
+</p>
+
+## 📊 Live GitHub Analytics & Contribution Activity
+
+<p align="center">
+  <img src="${svgs.profileDetailsCard}" width="100%" alt="${portfolio.fullName} GitHub Profile Summary & Activity" />
 </p>
 
 <p align="center">
-  <img
-    src="https://streak-stats.demolab.com?user=${ghUser}&theme=github-dark-blue&hide_border=true&background=0D1117&ring=2563EB&fire=38BDF8&currStreakLabel=60A5FA"
-    alt="${portfolio.fullName} GitHub Streak"
-  />
+  <img height="175" src="${svgs.statsCard}" alt="GitHub Stats" />
+  <img height="175" src="${svgs.reposLangCard}" alt="Repos per Language" />
+  <img height="175" src="${svgs.productiveTimeCard}" alt="Productive Time (IST)" />
 </p>
 
----
-
 <p align="center">
-  <sub>Crafted by <strong>${portfolio.fullName}</strong> &middot; <a href="${portfolio.portfolioUrl}">Portfolio</a> &middot; <a href="https://github.com/${ghUser}">GitHub</a>${
+  <img src="${svgs.streakCard}" alt="${portfolio.fullName} GitHub Streak" />
+</p>
+
+<!-- Contribution Snake Animation (enable via .github/workflows/snake.yml) -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="${svgs.snakeDark}" />
+    <source media="(prefers-color-scheme: light)" srcset="${svgs.snakeLight}" />
+    <img alt="GitHub Contribution Snake Animation" src="${svgs.snakeDark}" />
+  </picture>
+</p>
+
+<!-- Dynamic Developer Quote -->
+<p align="center">
+  <img src="${svgs.quoteCard}" alt="Dynamic Developer Quote" />
+</p>
+
+<!-- Animated Waving Footer -->
+<p align="center">
+  <sub>Crafted with code &amp; curiosity by <strong>${portfolio.fullName}</strong> &middot; <a href="${portfolio.portfolioUrl}">Portfolio</a> &middot; <a href="https://github.com/${ghUser}">GitHub</a>${
     linkedinHref ? ` &middot; <a href="${linkedinHref}">LinkedIn</a>` : ''
   } &middot; <a href="mailto:${portfolio.email}">Email</a></sub>
 </p>
+
+<p align="center">
+  <img src="${svgs.capsuleFooter}" width="100%" alt="Animated Footer Wave" />
+</p>
 `;
 }
+
 
