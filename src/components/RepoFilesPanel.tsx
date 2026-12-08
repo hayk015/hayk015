@@ -20,6 +20,7 @@ import {
   generateGitHubProfileReadme,
   generateGitHubWorkflowYaml,
   generateSnakeWorkflowYaml,
+  HERO_CODER_GIFS,
   README_MEDIA,
 } from '../engine/repoGenerator';
 import type { PortfolioData, StudioConfig } from '../types/studio';
@@ -41,7 +42,18 @@ export function RepoFilesPanel({
 }: RepoFilesPanelProps) {
   const [activeFile, setActiveFile] = useState<FileTabId>('profile-readme');
   const [readmeView, setReadmeView] = useState<'preview' | 'raw'>('preview');
+  const [heroGifId, setHeroGifId] = useState<string>(HERO_CODER_GIFS[0].id);
   const [copiedId, setCopiedId] = useState<FileTabId | null>(null);
+
+  const selectedHeroGif = useMemo(
+    () => HERO_CODER_GIFS.find((g) => g.id === heroGifId) ?? HERO_CODER_GIFS[0],
+    [heroGifId]
+  );
+
+  const secondaryCoderGif =
+    selectedHeroGif.url === README_MEDIA.nightStudyGif
+      ? README_MEDIA.studentDeskGif
+      : README_MEDIA.nightStudyGif;
 
   const svgs = useMemo(() => buildProfileSvgUrls(portfolio), [portfolio]);
 
@@ -52,8 +64,12 @@ export function RepoFilesPanel({
         filename: 'README.md',
         path: `${portfolio.githubUsername}/${portfolio.githubUsername}/README.md`,
         mime: 'text/markdown',
-        summary: `Animated GitHub Profile README built from ${PORTFOLIO_SOURCE_REPO_SHORT} with waving headers, typing SVG, coding GIFs, skill icons, live stats & contribution snake.`,
-        content: generateGitHubProfileReadme(portfolio, config),
+        summary: `Ultra-animated GitHub Profile README built from ${PORTFOLIO_SOURCE_REPO_SHORT} opening with a moving coder at PC + animated sections.`,
+        content: generateGitHubProfileReadme(
+          portfolio,
+          config,
+          selectedHeroGif.url
+        ),
       },
       snake: {
         id: 'snake' as const,
@@ -83,7 +99,7 @@ export function RepoFilesPanel({
         content: generateGitHubWorkflowYaml(portfolio, config),
       },
     }),
-    [portfolio, config]
+    [portfolio, config, selectedHeroGif.url]
   );
 
   const current = files[activeFile];
@@ -118,18 +134,16 @@ export function RepoFilesPanel({
             <span className="mx-2" aria-hidden="true">
               ·
             </span>
-            <span>Animated GIFs + {SOURCE_REPO_SHORT}</span>
+            <span>Animated GIFs + 3D Emojis + {SOURCE_REPO_SHORT}</span>
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-[#101828] sm:text-3xl">
             Animated GitHub Profile README.md
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-[#475467]">
-            Loaded with verified animated waving banners, typing SVG, coding desk
-            GIFs, glowing dividers, animated stack logos, live{' '}
-            <span className="font-mono text-xs text-[#101828]">
-              @{portfolio.githubUsername}
-            </span>{' '}
-            stats cards, and the Platane contribution snake workflow.
+            Opens with a moving developer-at-computer animation, 3D waving hand,
+            animated typewriter banner, AI neural visuals, floating tech stack,
+            live <span className="font-mono text-xs text-[#101828]">@{portfolio.githubUsername}</span>{' '}
+            analytics, and Platane contribution snake.
           </p>
         </div>
 
@@ -155,6 +169,39 @@ export function RepoFilesPanel({
           })}
         </div>
       </div>
+
+      {/* Opening Coder Animation Picker */}
+      {activeFile === 'profile-readme' && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E7EC] bg-white px-5 py-3.5">
+          <div>
+            <p className="text-xs font-semibold text-[#101828]">
+              Opening College Student Coding Animation
+            </p>
+            <p className="text-xs text-[#475467]">
+              {selectedHeroGif.caption} — updates both preview and downloaded README.md.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {HERO_CODER_GIFS.map((gif) => {
+              const active = gif.id === heroGifId;
+              return (
+                <button
+                  key={gif.id}
+                  type="button"
+                  onClick={() => setHeroGifId(gif.id)}
+                  className={`h-9 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                      : 'border-[#D0D5DD] bg-white text-[#344054] hover:bg-[#F9FAFB]'
+                  }`}
+                >
+                  {gif.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Main Viewer Container */}
       <div className="overflow-hidden rounded-xl border border-[#E4E7EC] bg-[#0D1117]">
@@ -247,7 +294,37 @@ export function RepoFilesPanel({
                 />
               </div>
 
-              {/* 2. Live Animated Typewriter SVG */}
+              {/* 2. Opening Moving Coder at Computer GIF */}
+              <div className="flex flex-col items-center gap-4">
+                <a
+                  href={portfolio.portfolioUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block overflow-hidden rounded-2xl border border-[#30363D] bg-[#161B22]"
+                >
+                  <img
+                    src={selectedHeroGif.url}
+                    alt="Animated developer working on computer"
+                    className="w-full max-w-[460px] h-auto block"
+                  />
+                </a>
+
+                <h2 className="flex flex-wrap items-center justify-center gap-2.5 text-2xl font-bold tracking-tight text-white">
+                  <img
+                    src={README_MEDIA.waveEmoji}
+                    alt="Waving hand"
+                    className="h-8 w-8 object-contain"
+                  />
+                  <span>Hi there, I&apos;m {portfolio.fullName}!</span>
+                  <img
+                    src={README_MEDIA.manTechEmoji}
+                    alt="Man technologist"
+                    className="h-8 w-8 object-contain"
+                  />
+                </h2>
+              </div>
+
+              {/* 3. Live Animated Typewriter SVG */}
               <div className="flex justify-center">
                 <img
                   src={svgs.typingSvg}
@@ -256,7 +333,7 @@ export function RepoFilesPanel({
                 />
               </div>
 
-              {/* 3. Social Action Badges + Live Profile Views */}
+              {/* 4. Social Action Badges + Live Profile Views */}
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <a
                   href={portfolio.portfolioUrl}
@@ -309,7 +386,14 @@ export function RepoFilesPanel({
                 />
               </div>
 
-              {/* 4. Animated Terminal Profile Slot */}
+              {/* Animated Neon Divider */}
+              <img
+                src={README_MEDIA.neonDivider}
+                alt="Animated neon divider"
+                className="w-full h-2.5 object-cover rounded-full"
+              />
+
+              {/* 5. Animated Terminal Profile Slot */}
               <div className="rounded-xl border border-[#30363D] bg-[#161B22] p-4 text-center">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#30363D] pb-3 text-left">
                   <div className="flex items-center gap-2 font-mono text-xs text-[#8B949E]">
@@ -336,18 +420,17 @@ export function RepoFilesPanel({
                 </p>
               </div>
 
-              {/* Animated Neon Divider */}
               <img
-                src={README_MEDIA.neonDivider}
-                alt="Animated neon divider"
-                className="w-full h-2.5 object-cover rounded-full"
+                src={README_MEDIA.pulseDivider}
+                alt="Animated gradient pulse divider"
+                className="w-full h-2 object-cover rounded-full"
               />
 
-              {/* 5. About Me + Floating Coding Vibe GIF */}
+              {/* 6. About Me + Secondary Moving Coder at Computer GIF */}
               <div className="space-y-4">
                 <h2 className="flex items-center gap-2 text-lg font-bold text-white border-b border-[#21262D] pb-2">
                   <img
-                    src={README_MEDIA.rocketGif}
+                    src={README_MEDIA.rocketEmoji}
                     alt=""
                     className="h-7 w-7 object-contain"
                   />
@@ -392,31 +475,44 @@ export function RepoFilesPanel({
                   </div>
                   <div className="md:col-span-5 flex justify-center">
                     <img
-                      src={README_MEDIA.codingVibeGif}
-                      alt="Animated coding workspace"
-                      className="w-full max-w-[320px] rounded-xl border border-[#30363D]"
+                      src={secondaryCoderGif}
+                      alt="Animated coder working at computer"
+                      className="w-full max-w-[330px] rounded-xl border border-[#30363D]"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Animated Pulse Divider */}
               <img
-                src={README_MEDIA.pulseDivider}
-                alt="Animated gradient pulse divider"
-                className="w-full h-2 object-cover rounded-full"
+                src={README_MEDIA.neonDivider}
+                alt="Animated neon divider"
+                className="w-full h-2.5 object-cover rounded-full"
               />
 
-              {/* 6. Featured Systems & Projects */}
+              {/* 7. Featured Systems & Projects + AI MindSphere & Multi-Screen GIFs */}
               <div className="space-y-4">
                 <h2 className="flex items-center gap-2 text-lg font-bold text-white border-b border-[#21262D] pb-2">
                   <img
-                    src={README_MEDIA.fireIcon}
+                    src={README_MEDIA.laptopEmoji}
                     alt=""
-                    className="h-6 w-6 object-contain"
+                    className="h-7 w-7 object-contain"
                   />
                   <span>Featured Systems &amp; Projects</span>
                 </h2>
+
+                <div className="grid gap-4 sm:grid-cols-2 items-center justify-items-center">
+                  <img
+                    src={README_MEDIA.mindSphereGif}
+                    alt="Animated AI MindSphere neural visualization"
+                    className="w-full max-w-[340px] rounded-xl border border-[#30363D]"
+                  />
+                  <img
+                    src={README_MEDIA.multiScreenGif}
+                    alt="Animated multi-screen engineering analysis"
+                    className="w-full max-w-[340px] rounded-xl border border-[#30363D]"
+                  />
+                </div>
+
                 <div className="overflow-x-auto rounded-lg border border-[#30363D]">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
@@ -469,12 +565,12 @@ export function RepoFilesPanel({
               </div>
 
               <img
-                src={README_MEDIA.neonDivider}
-                alt="Animated neon divider"
-                className="w-full h-2.5 object-cover rounded-full"
+                src={README_MEDIA.pulseDivider}
+                alt="Animated gradient pulse divider"
+                className="w-full h-2 object-cover rounded-full"
               />
 
-              {/* 7. Capabilities & Animated Tech Stack */}
+              {/* 8. Capabilities & Animated Tech Stack */}
               <div className="space-y-5">
                 <h2 className="flex items-center gap-2 text-lg font-bold text-white border-b border-[#21262D] pb-2">
                   <img
@@ -484,6 +580,14 @@ export function RepoFilesPanel({
                   />
                   <span>Capabilities &amp; Animated Tech Stack</span>
                 </h2>
+
+                <div className="flex justify-center">
+                  <img
+                    src={README_MEDIA.techFloatingGif}
+                    alt="Animated floating tech stack"
+                    className="w-full max-w-[360px] rounded-xl border border-[#30363D]"
+                  />
+                </div>
 
                 <div className="flex justify-center">
                   <img
@@ -532,15 +636,20 @@ export function RepoFilesPanel({
               </div>
 
               <img
-                src={README_MEDIA.pulseDivider}
-                alt="Animated gradient pulse divider"
-                className="w-full h-2 object-cover rounded-full"
+                src={README_MEDIA.neonDivider}
+                alt="Animated neon divider"
+                className="w-full h-2.5 object-cover rounded-full"
               />
 
-              {/* 8. Honours & Verified Credentials + Animated Developer GIF */}
+              {/* 9. Honours & Verified Credentials + Pro Coder Typing GIF */}
               <div className="space-y-4">
-                <h2 className="text-lg font-bold text-white border-b border-[#21262D] pb-2">
-                  🏆 Honours &amp; Verified Credentials
+                <h2 className="flex items-center gap-2 text-lg font-bold text-white border-b border-[#21262D] pb-2">
+                  <img
+                    src={README_MEDIA.trophyEmoji}
+                    alt=""
+                    className="h-7 w-7 object-contain"
+                  />
+                  <span>Honours &amp; Verified Credentials</span>
                 </h2>
                 <div className="grid gap-6 md:grid-cols-12 items-start">
                   <div className="md:col-span-8 space-y-5">
@@ -586,9 +695,9 @@ export function RepoFilesPanel({
                   </div>
                   <div className="md:col-span-4 flex justify-center">
                     <img
-                      src={README_MEDIA.codingPeaceGif}
-                      alt="Animated developer illustration"
-                      className="w-full max-w-[260px] rounded-xl border border-[#30363D]"
+                      src={README_MEDIA.laptopIllustrationGif}
+                      alt="Animated student coding on laptop"
+                      className="w-full max-w-[270px] rounded-xl border border-[#30363D]"
                     />
                   </div>
                 </div>
@@ -603,11 +712,24 @@ export function RepoFilesPanel({
                 />
               </div>
 
-              {/* 9. Live GitHub Analytics & Streak Cards */}
+              {/* 10. Live GitHub Analytics & 3D Stats GIF */}
               <div className="space-y-5">
-                <h2 className="text-lg font-bold text-white border-b border-[#21262D] pb-2">
-                  📊 Live GitHub Analytics &amp; Contribution Activity
+                <h2 className="flex items-center gap-2 text-lg font-bold text-white border-b border-[#21262D] pb-2">
+                  <img
+                    src={README_MEDIA.rocketGif}
+                    alt=""
+                    className="h-7 w-7 object-contain"
+                  />
+                  <span>Live GitHub Analytics &amp; Contribution Activity</span>
                 </h2>
+
+                <div className="flex justify-center">
+                  <img
+                    src={README_MEDIA.stats3dGif}
+                    alt="Animated 3D statistics visual"
+                    className="w-full max-w-[300px] rounded-xl border border-[#30363D]"
+                  />
+                </div>
 
                 <div className="flex justify-center">
                   <img
@@ -665,7 +787,7 @@ export function RepoFilesPanel({
                 </div>
               </div>
 
-              {/* 10. Animated Waving Footer */}
+              {/* 11. Animated Waving Footer */}
               <div className="space-y-3 pt-2 text-center">
                 <p className="text-xs text-[#8B949E]">
                   Crafted with code &amp; curiosity by{' '}
@@ -740,7 +862,7 @@ export function RepoFilesPanel({
             <span className="font-mono text-[#101828]">
               github.com/{portfolio.githubUsername}/{portfolio.githubUsername}
             </span>
-            . All waving banners, GIFs, typing SVG, and live stats work immediately.
+            . Your moving coder GIF, waving banners, and live stats render immediately.
           </p>
         </div>
 

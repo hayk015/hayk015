@@ -512,23 +512,75 @@ function makeTechBadge(item: string): string {
   return `![${item}](https://img.shields.io/badge/${label}-${meta.color}?style=flat-square${logoPart})`;
 }
 
+export interface HeroCoderGifOption {
+  id: string;
+  label: string;
+  caption: string;
+  url: string;
+}
+
+export const HERO_CODER_GIFS: HeroCoderGifOption[] = [
+  {
+    id: 'college-student',
+    label: 'College Student Coder',
+    caption: 'Simple, lean college student coding on a laptop',
+    url: 'https://raw.githubusercontent.com/TheDudeThatCode/TheDudeThatCode/master/Assets/Developer.gif',
+  },
+  {
+    id: 'student-desk',
+    label: 'Lean Desk Student',
+    caption: 'Minimal lean student working at a study desk with laptop',
+    url: 'https://cdn.dribbble.com/users/1187836/screenshots/6539429/programer.gif',
+  },
+  {
+    id: 'minimal-laptop',
+    label: 'Minimal Laptop Guy',
+    caption: 'Clean illustrated student typing on a laptop',
+    url: 'https://cdn.dribbble.com/users/1162077/screenshots/3848914/programmer.gif',
+  },
+  {
+    id: 'night-study',
+    label: 'Night Study Coder',
+    caption: 'Student coding late at night on a glowing laptop',
+    url: 'https://user-images.githubusercontent.com/74038190/212748830-4c709398-a386-4761-84d7-9e10b98fbe6e.gif',
+  },
+];
+
 export const README_MEDIA = {
+  collegeStudentGif: HERO_CODER_GIFS[0].url,
+  studentDeskGif: HERO_CODER_GIFS[1].url,
+  minimalLaptopGif: HERO_CODER_GIFS[2].url,
+  nightStudyGif: HERO_CODER_GIFS[3].url,
+  laptopIllustrationGif:
+    'https://user-images.githubusercontent.com/74038190/212900420-11d6daeb-4bcd-474f-ad58-86c47d25b541.gif',
+  mindSphereGif:
+    'https://user-images.githubusercontent.com/74038190/212749726-d36b8253-74bb-4509-870d-e29ed3b8ff4a.gif',
+  techFloatingGif:
+    'https://user-images.githubusercontent.com/74038190/219923809-b86dc415-a0c2-4a38-bc88-ad6cf06395a8.gif',
+  stats3dGif:
+    'https://user-images.githubusercontent.com/74038190/221352987-68da234d-4d62-4e9d-9d7f-098dc657c2dc.gif',
+  multiScreenGif:
+    'https://user-images.githubusercontent.com/74038190/212750147-854a394f-fee9-4080-9770-78a4b7ece53f.gif',
   neonDivider:
     'https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif',
   pulseDivider:
     'https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif',
-  codingVibeGif:
-    'https://user-images.githubusercontent.com/74038190/212749447-bfb7e725-6987-49d9-ae85-2015e3e7cc41.gif',
-  codingPeaceGif:
-    'https://user-images.githubusercontent.com/74038190/212750999-42ff8a64-dad8-4772-9648-849968543991.gif',
   skillsEmblemGif:
     'https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif',
   rocketGif:
     'https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif',
   pacmanDividerGif:
     'https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif',
-  fireIcon:
-    'https://user-images.githubusercontent.com/74038190/216122041-518ac897-8d92-4c6b-9b3f-ca01dcaf38ee.png',
+  waveEmoji:
+    'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand.png',
+  manTechEmoji:
+    'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Man%20Technologist.png',
+  rocketEmoji:
+    'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Rocket.png',
+  trophyEmoji:
+    'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Trophy.png',
+  laptopEmoji:
+    'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png',
   movingLogos: [
     'https://user-images.githubusercontent.com/74038190/212257454-16e3712e-945a-4ca2-b238-408ad0bf87e6.gif',
     'https://user-images.githubusercontent.com/74038190/212257472-08e52665-c503-4bd9-aa20-f5a4dae769b5.gif',
@@ -539,22 +591,36 @@ export const README_MEDIA = {
   ],
 } as const;
 
+function sanitizeSvgText(value: string): string {
+  // capsule-render and some SVG generators interpolate decoded query params directly
+  // into XML <text> nodes without escaping '&', '<', or '>', causing xmlParseEntityRef errors.
+  return value
+    .replace(/&/g, '+')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function buildProfileSvgUrls(portfolio: PortfolioData) {
   const ghUser = portfolio.githubUsername || 'hayk015';
-  const nameEnc = encodeURIComponent(portfolio.fullName);
-  const roleEnc = encodeURIComponent(portfolio.role.replace(/·/g, '|'));
+  const nameEnc = encodeURIComponent(sanitizeSvgText(portfolio.fullName));
+  const roleEnc = encodeURIComponent(
+    sanitizeSvgText(portfolio.role.replace(/·/g, '|'))
+  );
 
   const typingLines = [
-    portfolio.education,
-    'Building Traceable AI Engines & Knowledge Graphs',
+    sanitizeSvgText(portfolio.education),
+    'Building Traceable AI Engines + Knowledge Graphs',
     portfolio.projects[0]
-      ? `Creator of ${portfolio.projects[0].name.split('—')[0].trim()}${
-          portfolio.projects[1]
-            ? ` & ${portfolio.projects[1].name.split('—')[0].trim()}`
-            : ''
-        }`
-      : portfolio.role,
-    'Open to AI/ML Internships & Research Collaborations',
+      ? sanitizeSvgText(
+          `Creator of ${portfolio.projects[0].name.split('—')[0].trim()}${
+            portfolio.projects[1]
+              ? ` + ${portfolio.projects[1].name.split('—')[0].trim()}`
+              : ''
+          }`
+        )
+      : sanitizeSvgText(portfolio.role),
+    'Open to AI/ML Internships + Research Collaborations',
   ]
     .map((line) => encodeURIComponent(line).replace(/%20/g, '+'))
     .join(';');
@@ -562,7 +628,7 @@ export function buildProfileSvgUrls(portfolio: PortfolioData) {
   return {
     capsuleHeader: `https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=210&section=header&text=${nameEnc}&fontSize=52&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=${roleEnc}&descAlignY=62&descSize=17`,
     capsuleFooter: `https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:1D4ED8,100:0F172A&height=115&section=footer&animation=twinkling`,
-    typingSvg: `https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=780&height=48&lines=${typingLines}`,
+    typingSvg: `https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=780&height=48&lines=${typingLines}`,
     profileViews: `https://komarev.com/ghpvc/?username=${encodeURIComponent(ghUser)}&label=PROFILE+VIEWS&color=2563EB&style=for-the-badge`,
     skillIcons: `https://skillicons.dev/icons?i=py,ts,nextjs,react,fastapi,nodejs,java,postgres,figma,git,github,linux&perline=12&theme=dark`,
     profileDetailsCard: `https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=${encodeURIComponent(ghUser)}&theme=tokyonight`,
@@ -616,7 +682,8 @@ jobs:
 
 export function generateGitHubProfileReadme(
   portfolio: PortfolioData,
-  config: StudioConfig
+  config: StudioConfig,
+  heroCoderGifUrl: string = README_MEDIA.collegeStudentGif
 ): string {
   const theme = TERMINAL_THEMES.find((t) => t.id === config.theme) ?? TERMINAL_THEMES[0];
   const ghUser = portfolio.githubUsername || 'hayk015';
@@ -689,27 +756,50 @@ export function generateGitHubProfileReadme(
     .map((url) => `<img src="${url}" width="54" alt="Animated developer emblem" />`)
     .join('&nbsp;&nbsp;');
 
-  return `<!-- Animated GitHub Profile README for ${portfolio.fullName} (@${ghUser}) -->
+  const secondaryCoderGif =
+    heroCoderGifUrl === README_MEDIA.nightStudyGif
+      ? README_MEDIA.studentDeskGif
+      : README_MEDIA.nightStudyGif;
+
+  return `<!-- Ultra-Animated GitHub Profile README for ${portfolio.fullName} (@${ghUser}) -->
 <!-- Portfolio Details Synced From: https://github.com/${ghUser}/portfolio -->
 
-<!-- Animated Waving Gradient Hero Header -->
+<!-- 1. Animated Waving Gradient Hero Header -->
 <p align="center">
   <img src="${svgs.capsuleHeader}" width="100%" alt="${portfolio.fullName} Animated Header" />
 </p>
 
-<!-- Live Animated Typewriter Intro -->
+<!-- 2. Opening College Student Coding Animation -->
+<p align="center">
+  <a href="${portfolio.portfolioUrl}">
+    <img src="${heroCoderGifUrl}" width="420" alt="Simple lean college student coding on laptop" />
+  </a>
+</p>
+
+<h2 align="center">
+  <img src="${README_MEDIA.waveEmoji}" width="32" alt="Waving hand" />
+  Hi there, I'm ${portfolio.fullName}!
+  <img src="${README_MEDIA.manTechEmoji}" width="32" alt="Man technologist" />
+</h2>
+
+<!-- 3. Live Animated Typewriter Intro -->
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
     <img src="${svgs.typingSvg}" alt="Animated Typing Headline" />
   </a>
 </p>
 
-<!-- Quick Action & Visitor Counter Badges -->
+<!-- 4. Quick Action & Live Visitor Counter Badges -->
 <p align="center">
   ${socialBadges}
 </p>
 
-<!-- Animated Terminal Profile Reel (powered by ${SOURCE_REPO_URL}) -->
+<!-- Animated Neon Divider -->
+<p align="center">
+  <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
+</p>
+
+<!-- 5. Animated Terminal Profile Reel (powered by ${SOURCE_REPO_URL}) -->
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
     <img
@@ -720,14 +810,13 @@ export function generateGitHubProfileReadme(
   </a>
 </p>
 
-<!-- Animated Neon Divider -->
 <p align="center">
-  <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
+  <img src="${README_MEDIA.pulseDivider}" width="100%" alt="Animated gradient pulse divider" />
 </p>
 
-## <img src="${README_MEDIA.rocketGif}" width="32" /> About Me
+## <img src="${README_MEDIA.rocketEmoji}" width="30" /> About Me
 
-<img align="right" width="330" src="${README_MEDIA.codingVibeGif}" alt="Animated coding workspace" />
+<img align="right" width="340" src="${secondaryCoderGif}" alt="Animated coder working at computer" />
 
 > *${portfolio.tagline}*
 
@@ -742,20 +831,30 @@ export function generateGitHubProfileReadme(
 <br clear="right" />
 
 <p align="center">
-  <img src="${README_MEDIA.pulseDivider}" width="100%" alt="Animated gradient pulse divider" />
+  <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
 </p>
 
-## <img src="${README_MEDIA.fireIcon}" width="26" /> Featured Systems & Projects
+## <img src="${README_MEDIA.laptopEmoji}" width="30" /> Featured Systems & Projects
+
+<p align="center">
+  <img src="${README_MEDIA.mindSphereGif}" width="340" alt="Animated AI MindSphere neural visualization" />
+  &nbsp;&nbsp;
+  <img src="${README_MEDIA.multiScreenGif}" width="340" alt="Animated multi-screen engineering analysis" />
+</p>
 
 | # | Project | Overview | Tech Stack | Link |
 | :---: | :--- | :--- | :--- | :---: |
 ${projectRows}
 
 <p align="center">
-  <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
+  <img src="${README_MEDIA.pulseDivider}" width="100%" alt="Animated gradient pulse divider" />
 </p>
 
 ## <img src="${README_MEDIA.skillsEmblemGif}" width="32" /> Capabilities & Animated Tech Stack
+
+<p align="center">
+  <img src="${README_MEDIA.techFloatingGif}" width="360" alt="Animated floating tech stack" />
+</p>
 
 <p align="center">
   <a href="${portfolio.portfolioUrl}">
@@ -772,12 +871,12 @@ ${projectRows}
 ${skillRows}
 
 <p align="center">
-  <img src="${README_MEDIA.pulseDivider}" width="100%" alt="Animated gradient pulse divider" />
+  <img src="${README_MEDIA.neonDivider}" width="100%" alt="Animated neon divider" />
 </p>
 
-## 🏆 Honours & Verified Credentials
+## <img src="${README_MEDIA.trophyEmoji}" width="30" /> Honours & Verified Credentials
 
-<img align="right" width="270" src="${README_MEDIA.codingPeaceGif}" alt="Animated developer illustration" />
+<img align="right" width="290" src="${README_MEDIA.laptopIllustrationGif}" alt="Animated student coding on laptop" />
 
 ### Awards & Recognition
 
@@ -797,7 +896,11 @@ ${certsBlock}
   <img src="${README_MEDIA.pacmanDividerGif}" width="460" alt="Animated Pac-Man divider" />
 </p>
 
-## 📊 Live GitHub Analytics & Contribution Activity
+## <img src="${README_MEDIA.rocketGif}" width="30" /> Live GitHub Analytics & Contribution Activity
+
+<p align="center">
+  <img src="${README_MEDIA.stats3dGif}" width="300" alt="Animated 3D statistics visual" />
+</p>
 
 <p align="center">
   <img src="${svgs.profileDetailsCard}" width="100%" alt="${portfolio.fullName} GitHub Profile Summary & Activity" />
@@ -839,5 +942,6 @@ ${certsBlock}
 </p>
 `;
 }
+
 
 

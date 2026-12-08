@@ -1,19 +1,32 @@
-<!-- Animated GitHub Profile README for Hayakreev Raja (@hayk015) -->
+<!-- Ultra-Animated GitHub Profile README for Hayakreev Raja (@hayk015) -->
 <!-- Portfolio Details Synced From: https://github.com/hayk015/portfolio -->
 
-<!-- Animated Waving Gradient Hero Header -->
+<!-- 1. Animated Waving Gradient Hero Header -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=210&section=header&text=Hayakreev%20Raja&fontSize=52&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=AI%20%26%20ML%20Systems%20Engineer%20%7C%20Knowledge%20Graphs%20%7C%20UI%2FUX&descAlignY=62&descSize=17" width="100%" alt="Hayakreev Raja Animated Header" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=210&section=header&text=Hayakreev%20Raja&fontSize=52&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=AI%20%2B%20ML%20Systems%20Engineer%20%7C%20Knowledge%20Graphs%20%7C%20UI%2FUX&descAlignY=62&descSize=17" width="100%" alt="Hayakreev Raja Animated Header" />
 </p>
 
-<!-- Live Animated Typewriter Intro -->
+<!-- 2. Opening College Student Coding Animation -->
 <p align="center">
   <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=780&height=48&lines=M.Sc+AI+%26+ML+%C2%B7+CIT+Coimbatore+(9.2+CGPA);Building+Traceable+AI+Engines+%26+Knowledge+Graphs;Creator+of+TRACE+%26+EchoHive;Open+to+AI%2FML+Internships+%26+Research+Collaborations" alt="Animated Typing Headline" />
+    <img src="https://raw.githubusercontent.com/TheDudeThatCode/TheDudeThatCode/master/Assets/Developer.gif" width="420" alt="Simple lean college student coding on laptop" />
   </a>
 </p>
 
-<!-- Quick Action & Visitor Counter Badges -->
+<h2 align="center">
+  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand.png" width="32" alt="Waving hand" />
+  Hi there, I'm Hayakreev Raja!
+  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Man%20Technologist.png" width="32" alt="Man technologist" />
+</h2>
+
+<!-- 3. Live Animated Typewriter Intro -->
+<p align="center">
+  <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=780&height=48&lines=M.Sc+AI+%2B+ML+%C2%B7+CIT+Coimbatore+(9.2+CGPA);Building+Traceable+AI+Engines+%2B+Knowledge+Graphs;Creator+of+TRACE+%2B+EchoHive;Open+to+AI%2FML+Internships+%2B+Research+Collaborations" alt="Animated Typing Headline" />
+  </a>
+</p>
+
+<!-- 4. Quick Action & Live Visitor Counter Badges -->
 <p align="center">
   <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Live_Site-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Portfolio" /></a>
   <a href="https://linkedin.com/in/hayakreev-raja-a54508395"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
@@ -22,7 +35,12 @@
   <img src="https://komarev.com/ghpvc/?username=hayk015&label=PROFILE+VIEWS&color=2563EB&style=for-the-badge" alt="Profile Views" />
 </p>
 
-<!-- Animated Terminal Profile Reel (powered by https://github.com/dbuzatto/gif-terminal.git) -->
+<!-- Animated Neon Divider -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="Animated neon divider" />
+</p>
+
+<!-- 5. Animated Terminal Profile Reel (powered by https://github.com/dbuzatto/gif-terminal.git) -->
 <p align="center">
   <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app">
     <img
@@ -33,14 +51,13 @@
   </a>
 </p>
 
-<!-- Animated Neon Divider -->
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="Animated neon divider" />
+  <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" alt="Animated gradient pulse divider" />
 </p>
 
-## <img src="https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif" width="32" /> About Me
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Rocket.png" width="30" /> About Me
 
-<img align="right" width="330" src="https://user-images.githubusercontent.com/74038190/212749447-bfb7e725-6987-49d9-ae85-2015e3e7cc41.gif" alt="Animated coding workspace" />
+<img align="right" width="340" src="https://user-images.githubusercontent.com/74038190/212748830-4c709398-a386-4761-84d7-9e10b98fbe6e.gif" alt="Animated coder working at computer" />
 
 > *At the intersection of machine learning and clean product craft, I build traceable compliance engines, organizational memory graphs, and deployed AI systems that reason with proof.*
 
@@ -55,10 +72,16 @@
 <br clear="right" />
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" alt="Animated gradient pulse divider" />
+  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="Animated neon divider" />
 </p>
 
-## <img src="https://user-images.githubusercontent.com/74038190/216122041-518ac897-8d92-4c6b-9b3f-ca01dcaf38ee.png" width="26" /> Featured Systems & Projects
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" width="30" /> Featured Systems & Projects
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/212749726-d36b8253-74bb-4509-870d-e29ed3b8ff4a.gif" width="340" alt="Animated AI MindSphere neural visualization" />
+  &nbsp;&nbsp;
+  <img src="https://user-images.githubusercontent.com/74038190/212750147-854a394f-fee9-4080-9770-78a4b7ece53f.gif" width="340" alt="Animated multi-screen engineering analysis" />
+</p>
 
 | # | Project | Overview | Tech Stack | Link |
 | :---: | :--- | :--- | :--- | :---: |
@@ -68,10 +91,14 @@
 | **04** | **[Cricket Platform — UI/UX](https://github.com/hayk015/Cricket-website-UI)** | Responsive Figma design system and web platform spanning match centers, fixtures, team rankings, and scorecards across desktop, tablet, and mobile. | `Figma · Design Systems · HTML/CSS · JavaScript` | [Repository ↗](https://github.com/hayk015/Cricket-website-UI) |
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="Animated neon divider" />
+  <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" alt="Animated gradient pulse divider" />
 </p>
 
 ## <img src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif" width="32" /> Capabilities & Animated Tech Stack
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/219923809-b86dc415-a0c2-4a38-bc88-ad6cf06395a8.gif" width="360" alt="Animated floating tech stack" />
+</p>
 
 <p align="center">
   <a href="https://portfolio-blush-zeta-1ionlqkxm5.vercel.app">
@@ -91,12 +118,12 @@
 | **UI/UX Craft** | ![Figma](https://img.shields.io/badge/Figma-1E293B?style=flat-square&logo=figma&logoColor=F24E1E) ![Design Systems](https://img.shields.io/badge/Design%20Systems-1E293B?style=flat-square&logo=storybook&logoColor=FF4785) ![Prototyping](https://img.shields.io/badge/Prototyping-1E293B?style=flat-square&logo=framer&logoColor=0055FF) ![Accessibility](https://img.shields.io/badge/Accessibility-1E293B?style=flat-square&logo=w3c&logoColor=005A9C) ![Motion](https://img.shields.io/badge/Motion-1E293B?style=flat-square&logo=greensock&logoColor=88CE02) |
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" alt="Animated gradient pulse divider" />
+  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="Animated neon divider" />
 </p>
 
-## 🏆 Honours & Verified Credentials
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Trophy.png" width="30" /> Honours & Verified Credentials
 
-<img align="right" width="270" src="https://user-images.githubusercontent.com/74038190/212750999-42ff8a64-dad8-4772-9648-849968543991.gif" alt="Animated developer illustration" />
+<img align="right" width="290" src="https://user-images.githubusercontent.com/74038190/212900420-11d6daeb-4bcd-474f-ad58-86c47d25b541.gif" alt="Animated student coding on laptop" />
 
 ### Awards & Recognition
 
@@ -119,7 +146,11 @@
   <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="460" alt="Animated Pac-Man divider" />
 </p>
 
-## 📊 Live GitHub Analytics & Contribution Activity
+## <img src="https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif" width="30" /> Live GitHub Analytics & Contribution Activity
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/221352987-68da234d-4d62-4e9d-9d7f-098dc657c2dc.gif" width="300" alt="Animated 3D statistics visual" />
+</p>
 
 <p align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hayk015&theme=tokyonight" width="100%" alt="Hayakreev Raja GitHub Profile Summary & Activity" />
