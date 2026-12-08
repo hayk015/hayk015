@@ -11,7 +11,10 @@ import {
   DEFAULT_STUDIO_CONFIG,
   SOURCE_REPO_SHORT,
 } from './data/presets';
-import { generateCustomPythonScript } from './engine/repoGenerator';
+import {
+  generateCustomPythonScript,
+  generateGitHubProfileReadme,
+} from './engine/repoGenerator';
 import type {
   AnimationId,
   PortfolioData,
@@ -20,7 +23,7 @@ import type {
 } from './types/studio';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('stage');
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>('files');
   const [portfolio, setPortfolio] = useState<PortfolioData>(DEFAULT_PORTFOLIO);
   const [config, setConfig] = useState<StudioConfig>(DEFAULT_STUDIO_CONFIG);
   const [jumpToScene, setJumpToScene] = useState<{
@@ -46,6 +49,11 @@ export function App() {
   const handleDownloadPython = useCallback(() => {
     const script = generateCustomPythonScript(portfolio, config);
     downloadFile('generate_custom_profile.py', script, 'text/x-python');
+  }, [portfolio, config, downloadFile]);
+
+  const handleDownloadReadme = useCallback(() => {
+    const markdown = generateGitHubProfileReadme(portfolio, config);
+    downloadFile('README.md', markdown, 'text/markdown');
   }, [portfolio, config, downloadFile]);
 
   const handleChangeTheme = useCallback((theme: TerminalThemeId) => {
@@ -107,7 +115,7 @@ export function App() {
       <Header
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        onDownloadPython={handleDownloadPython}
+        onDownloadReadme={handleDownloadReadme}
       />
 
       <main className="mx-auto max-w-[1360px] px-6 py-8 lg:py-10">
@@ -314,6 +322,7 @@ export function App() {
             portfolio={portfolio}
             config={config}
             onDownloadFile={downloadFile}
+            onOpenStage={() => setActiveTab('stage')}
           />
         )}
       </main>
@@ -321,16 +330,16 @@ export function App() {
       <footer className="mt-12 border-t border-[#E4E7EC] bg-white">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-[#667085]">
           <p>
-            Terminal Craft · Custom generator prepared for{' '}
-            <span className="font-mono text-[#344054]">{SOURCE_REPO_SHORT}</span>
+            Terminal Craft · Custom GitHub README &amp; terminal generator for{' '}
+            <span className="font-mono text-[#344054]">@{portfolio.githubUsername}</span>
           </p>
           <div className="flex items-center gap-5">
             <button
               type="button"
-              onClick={() => setActiveTab('files')}
+              onClick={handleDownloadReadme}
               className="hover:text-[#101828] cursor-pointer"
             >
-              View Python Script
+              Download README.md
             </button>
             <button
               type="button"

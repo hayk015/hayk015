@@ -465,6 +465,212 @@ export function generateReadmeEmbedSnippet(
    - Add Secret \`GH_TOKEN\` (Personal Access Token with \`read:user\` scope).
    - Optionally add Variable \`THEME\` = \`${theme.repoVar}\`.
 5. Open the **Actions** tab, select **Generate Custom Portfolio Terminal GIF**, and click **Run workflow**.
-6. Paste the \`<img>\` snippet above into your \`${portfolio.githubUsername}/${portfolio.githubUsername}/README.md\`.
+6. Copy the generated **README.md** into your \`${portfolio.githubUsername}/${portfolio.githubUsername}\` profile repository.
 `;
 }
+
+function escapeBadgeText(value: string): string {
+  return encodeURIComponent(value.replace(/-/g, '--').replace(/_/g, '__'));
+}
+
+const TECH_BADGE_MAP: Record<string, { color: string; logo?: string; logoColor?: string }> = {
+  Python: { color: '1E293B', logo: 'python', logoColor: '3776AB' },
+  'Llama 3.1': { color: '1E293B', logo: 'meta', logoColor: '0668E1' },
+  'Gemini API': { color: '1E293B', logo: 'googlegemini', logoColor: '8E75B2' },
+  Ollama: { color: '1E293B', logo: 'ollama', logoColor: 'FFFFFF' },
+  SciPy: { color: '1E293B', logo: 'scipy', logoColor: '8CAAE6' },
+  NumPy: { color: '1E293B', logo: 'numpy', logoColor: '4DABCF' },
+  pandas: { color: '1E293B', logo: 'pandas', logoColor: 'E70488' },
+  R: { color: '1E293B', logo: 'r', logoColor: '276DC3' },
+  'Next.js': { color: '111827', logo: 'nextdotjs', logoColor: 'FFFFFF' },
+  'React 19': { color: '1E293B', logo: 'react', logoColor: '61DAFB' },
+  React: { color: '1E293B', logo: 'react', logoColor: '61DAFB' },
+  TypeScript: { color: '1E293B', logo: 'typescript', logoColor: '3178C6' },
+  JavaScript: { color: '1E293B', logo: 'javascript', logoColor: 'F7DF1E' },
+  Java: { color: '1E293B', logo: 'openjdk', logoColor: 'ED8B00' },
+  FastAPI: { color: '1E293B', logo: 'fastapi', logoColor: '009688' },
+  'Node.js': { color: '1E293B', logo: 'nodedotjs', logoColor: '5FA04E' },
+  Neo4j: { color: '1E293B', logo: 'neo4j', logoColor: '4581C3' },
+  Cognee: { color: '1E293B', logo: 'graphql', logoColor: 'E10098' },
+  PostgreSQL: { color: '1E293B', logo: 'postgresql', logoColor: '4169E1' },
+  pgvector: { color: '1E293B', logo: 'postgresql', logoColor: '60A5FA' },
+  'Graph RAG': { color: '1E293B', logo: 'neo4j', logoColor: '38BDF8' },
+  SQL: { color: '1E293B', logo: 'sqlite', logoColor: '60A5FA' },
+  Figma: { color: '1E293B', logo: 'figma', logoColor: 'F24E1E' },
+  'Design Systems': { color: '1E293B', logo: 'storybook', logoColor: 'FF4785' },
+  Prototyping: { color: '1E293B', logo: 'framer', logoColor: '0055FF' },
+  Accessibility: { color: '1E293B', logo: 'w3c', logoColor: '005A9C' },
+  Motion: { color: '1E293B', logo: 'greensock', logoColor: '88CE02' },
+};
+
+function makeTechBadge(item: string): string {
+  const meta = TECH_BADGE_MAP[item] ?? { color: '1E293B' };
+  const label = escapeBadgeText(item);
+  const logoPart = meta.logo
+    ? `&logo=${encodeURIComponent(meta.logo)}&logoColor=${meta.logoColor ?? 'FFFFFF'}`
+    : '';
+  return `![${item}](https://img.shields.io/badge/${label}-${meta.color}?style=flat-square${logoPart})`;
+}
+
+export function generateGitHubProfileReadme(
+  portfolio: PortfolioData,
+  config: StudioConfig
+): string {
+  const theme = TERMINAL_THEMES.find((t) => t.id === config.theme) ?? TERMINAL_THEMES[0];
+  const ghUser = portfolio.githubUsername || 'hayk015';
+  const linkedinHref = portfolio.linkedinUrl?.trim();
+
+  const socialBadges = [
+    `<a href="${portfolio.portfolioUrl}"><img src="https://img.shields.io/badge/Portfolio-Live_Site-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Portfolio" /></a>`,
+    linkedinHref
+      ? `<a href="${linkedinHref}"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>`
+      : '',
+    `<a href="mailto:${portfolio.email}"><img src="https://img.shields.io/badge/Email-${escapeBadgeText(
+      portfolio.email
+    )}-111827?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>`,
+    `<a href="https://github.com/${ghUser}/portfolio"><img src="https://img.shields.io/badge/Source-Portfolio_Repo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Portfolio Source Repo" /></a>`,
+  ]
+    .filter(Boolean)
+    .join('\n  ');
+
+  const projectRows = portfolio.projects
+    .map((proj, index) => {
+      const num = String(index + 1).padStart(2, '0');
+      const linkLabel = proj.url.includes('github.com')
+        ? 'Repository ↗'
+        : proj.url.includes('drive.google.com')
+        ? 'Certificate ↗'
+        : 'Live App ↗';
+      return `| **${num}** | **[${proj.name}](${proj.url})** | ${proj.summary} | \`${proj.stack}\` | [${linkLabel}](${proj.url}) |`;
+    })
+    .join('\n');
+
+  const skillRows = portfolio.skills
+    .map((group) => {
+      const badges = group.items.map(makeTechBadge).join(' ');
+      return `| **${group.category}** | ${badges} |`;
+    })
+    .join('\n');
+
+  const awardsBlock =
+    portfolio.awards && portfolio.awards.length > 0
+      ? portfolio.awards.map((award) => `- **${award.split('—')[0]?.trim()}**${award.includes('—') ? ` — ${award.split('—').slice(1).join('—').trim()}` : ''}`).join('\n')
+      : '- Open to new engineering & research milestones.';
+
+  const certsBlock =
+    portfolio.certifications && portfolio.certifications.length > 0
+      ? portfolio.certifications
+          .map((cert) => {
+            const [labelPart, urlPart] = cert.split('|').map((s) => s.trim());
+            if (urlPart) {
+              return `- ${labelPart} — [Verify ↗](${urlPart})`;
+            }
+            return `- ${labelPart}`;
+          })
+          .join('\n')
+      : '';
+
+  const focusList = portfolio.focusAreas.map((area) => `\`${area}\``).join(' · ');
+
+  return `<!-- Profile README for ${portfolio.fullName} (@${ghUser}) -->
+<!-- Portfolio Source: https://github.com/${ghUser}/portfolio -->
+
+<p align="center">
+  <a href="${portfolio.portfolioUrl}">
+    <img
+      src="https://raw.githubusercontent.com/${ghUser}/gif-terminal/main/output.gif"
+      alt="${portfolio.fullName} — Animated Terminal Profile (${theme.name})"
+      width="820"
+    />
+  </a>
+</p>
+
+<h1 align="center">${portfolio.fullName}</h1>
+
+<p align="center">
+  <strong>${portfolio.role}</strong><br />
+  <sub>${portfolio.education} &nbsp;&middot;&nbsp; ${portfolio.location}</sub>
+</p>
+
+<p align="center">
+  ${socialBadges}
+</p>
+
+---
+
+### About Me
+
+> *${portfolio.tagline}*
+
+- **Academic Standing:** ${portfolio.education}
+- **Core Focus:** ${focusList}
+- **Current Status:** Open to **AI/ML Internships**, **Full-Stack Roles**, and **Applied Research Collaborations**
+- **Portfolio Website:** [${portfolio.portfolioUrl.replace(/^https?:\/\//, '')}](${portfolio.portfolioUrl})
+- **Reach Me:** [${portfolio.email}](mailto:${portfolio.email})
+
+---
+
+### Featured Systems & Projects
+
+| # | Project | Overview | Tech Stack | Link |
+| :---: | :--- | :--- | :--- | :---: |
+${projectRows}
+
+---
+
+### Capabilities & Technical Stack
+
+| Domain | Technologies |
+| :--- | :--- |
+${skillRows}
+
+---
+
+### Honours & Recognition
+
+${awardsBlock}
+
+${
+  certsBlock
+    ? `---
+
+### Verified Credentials
+
+${certsBlock}
+`
+    : ''
+}
+---
+
+### GitHub Telemetry
+
+<p align="center">
+  <img
+    height="168"
+    src="https://github-readme-stats.vercel.app/api?username=${ghUser}&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=60A5FA&icon_color=38BDF8&text_color=E6EDF3"
+    alt="${portfolio.fullName} GitHub Stats"
+  />
+  <img
+    height="168"
+    src="https://github-readme-stats.vercel.app/api/top-langs/?username=${ghUser}&layout=compact&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=60A5FA&text_color=E6EDF3"
+    alt="${portfolio.fullName} Top Languages"
+  />
+</p>
+
+<p align="center">
+  <img
+    src="https://streak-stats.demolab.com?user=${ghUser}&theme=github-dark-blue&hide_border=true&background=0D1117&ring=2563EB&fire=38BDF8&currStreakLabel=60A5FA"
+    alt="${portfolio.fullName} GitHub Streak"
+  />
+</p>
+
+---
+
+<p align="center">
+  <sub>Crafted by <strong>${portfolio.fullName}</strong> &middot; <a href="${portfolio.portfolioUrl}">Portfolio</a> &middot; <a href="https://github.com/${ghUser}">GitHub</a>${
+    linkedinHref ? ` &middot; <a href="${linkedinHref}">LinkedIn</a>` : ''
+  } &middot; <a href="mailto:${portfolio.email}">Email</a></sub>
+</p>
+`;
+}
+

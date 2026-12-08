@@ -372,7 +372,7 @@ export function PortfolioEditor({
               rows={4}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
-              placeholder={'Saindhavi R\nFull-Stack Developer\nBuilding thoughtful web apps and tools\nhttps://your-portfolio.dev\nrsaindhavi.2010@gmail.com'}
+              placeholder={'Hayakreev Raja\nAI & ML Systems Engineer\nBuilding traceable compliance engines and organizational memory graphs\nhttps://portfolio-blush-zeta-1ionlqkxm5.vercel.app\nhayakreevr.2007@gmail.com'}
               className="w-full rounded-lg border border-[#D0D5DD] p-3 font-mono text-xs text-[#101828]"
             />
             <div className="flex items-center gap-2">
@@ -458,6 +458,18 @@ export function PortfolioEditor({
                 type="url"
                 value={portfolio.portfolioUrl}
                 onChange={(e) => updateField('portfolioUrl', e.target.value)}
+                className="h-10 w-full rounded-lg border border-[#D0D5DD] px-3 font-mono text-xs text-[#101828]"
+              />
+            </label>
+
+            <label className="space-y-1.5">
+              <span className="text-xs font-medium text-[#344054]">
+                LinkedIn URL
+              </span>
+              <input
+                type="url"
+                value={portfolio.linkedinUrl}
+                onChange={(e) => updateField('linkedinUrl', e.target.value)}
                 className="h-10 w-full rounded-lg border border-[#D0D5DD] px-3 font-mono text-xs text-[#101828]"
               />
             </label>
@@ -737,6 +749,51 @@ export function PortfolioEditor({
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Honours & Verified Certifications */}
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="space-y-3 rounded-xl border border-[#E4E7EC] bg-white p-6">
+          <h3 className="text-base font-semibold text-[#101828]">
+            04. Honours &amp; Awards (one per line)
+          </h3>
+          <textarea
+            rows={5}
+            value={portfolio.awards.join('\n')}
+            onChange={(e) =>
+              updateField(
+                'awards',
+                e.target.value
+                  .split(/\r?\n/)
+                  .map((l) => l.trim())
+                  .filter(Boolean)
+              )
+            }
+            aria-label="Honours and awards"
+            className="w-full rounded-lg border border-[#D0D5DD] p-3 font-mono text-xs leading-relaxed text-[#101828]"
+          />
+        </div>
+
+        <div className="space-y-3 rounded-xl border border-[#E4E7EC] bg-white p-6">
+          <h3 className="text-base font-semibold text-[#101828]">
+            05. Certifications (Title | Verify URL, one per line)
+          </h3>
+          <textarea
+            rows={5}
+            value={portfolio.certifications.join('\n')}
+            onChange={(e) =>
+              updateField(
+                'certifications',
+                e.target.value
+                  .split(/\r?\n/)
+                  .map((l) => l.trim())
+                  .filter(Boolean)
+              )
+            }
+            aria-label="Verified certifications"
+            className="w-full rounded-lg border border-[#D0D5DD] p-3 font-mono text-xs leading-relaxed text-[#101828]"
+          />
         </div>
       </div>
     </section>

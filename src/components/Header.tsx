@@ -5,23 +5,23 @@ export type WorkspaceTab = 'stage' | 'animations' | 'portfolio' | 'files';
 interface HeaderProps {
   activeTab: WorkspaceTab;
   onSelectTab: (tab: WorkspaceTab) => void;
-  onDownloadPython: () => void;
+  onDownloadReadme: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: WorkspaceTab; label: string }> = [
+  { id: 'files', label: 'GitHub README' },
   { id: 'stage', label: 'Live Stage' },
   { id: 'animations', label: 'Animations' },
   { id: 'portfolio', label: 'Portfolio' },
-  { id: 'files', label: 'Repo Files' },
 ];
 
-export function Header({ activeTab, onSelectTab, onDownloadPython }: HeaderProps) {
+export function Header({ activeTab, onSelectTab, onDownloadReadme }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#E4E7EC] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-8 px-6">
         <button
           type="button"
-          onClick={() => onSelectTab('stage')}
+          onClick={() => onSelectTab('files')}
           className="font-display text-lg font-bold tracking-tight text-[#101828] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           Terminal Craft
@@ -56,11 +56,11 @@ export function Header({ activeTab, onSelectTab, onDownloadPython }: HeaderProps
         <div className="flex items-center shrink-0">
           <button
             type="button"
-            onClick={onDownloadPython}
+            onClick={onDownloadReadme}
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#2563EB] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Download .py</span>
+            <span>Download README.md</span>
           </button>
         </div>
       </div>

@@ -7,6 +7,8 @@ import type {
 
 export const SOURCE_REPO_URL = 'https://github.com/dbuzatto/gif-terminal.git';
 export const SOURCE_REPO_SHORT = 'dbuzatto/gif-terminal';
+export const PORTFOLIO_SOURCE_REPO_URL = 'https://github.com/hayk015/portfolio';
+export const PORTFOLIO_SOURCE_REPO_SHORT = 'hayk015/portfolio';
 
 export const TERMINAL_THEMES: TerminalThemeConfig[] = [
   {
@@ -172,64 +174,101 @@ export const ANIMATION_PRESETS: AnimationPreset[] = [
 ];
 
 export const DEFAULT_PORTFOLIO: PortfolioData = {
-  fullName: 'Saindhavi R',
-  handle: 'rsaindhavi',
-  role: 'Full-Stack Developer & Creative Technologist',
-  tagline: 'Building responsive web apps, clean UI systems, and thoughtful developer tools.',
-  location: 'India',
-  email: 'rsaindhavi.2010@gmail.com',
-  portfolioUrl: 'https://rsaindhavi.dev',
-  githubUsername: 'rsaindhavi',
-  education: 'Computer Science & Engineering',
-  focusAreas: ['Frontend Architecture', 'Full-Stack Web', 'UI Motion', 'Open Source'],
+  fullName: 'Hayakreev Raja',
+  handle: 'hayk015',
+  role: 'AI & ML Systems Engineer · Knowledge Graphs · UI/UX',
+  tagline:
+    'Building traceable compliance engines, organizational memory graphs, and deployed AI systems that reason with proof.',
+  location: 'Coimbatore, Tamil Nadu, India',
+  email: 'hayakreevr.2007@gmail.com',
+  portfolioUrl: 'https://portfolio-blush-zeta-1ionlqkxm5.vercel.app',
+  linkedinUrl: 'https://linkedin.com/in/hayakreev-raja-a54508395',
+  githubUsername: 'hayk015',
+  education: 'M.Sc AI & ML · CIT Coimbatore (9.2 CGPA)',
+  focusAreas: [
+    'Traceable AI & LLMs',
+    'Knowledge Graphs (Neo4j / Cognee)',
+    'Full-Stack Systems',
+    'UI/UX Design Systems',
+  ],
+  awards: [
+    '1st Prize — IGGNITRON 24-Hour Hackathon, KPR Institute of Technology (TRACE Compliance Engine, Sep 2026)',
+    '2nd Prize — Paper Presentation, SNS College of Technology (Statistical Process Control, Mar 2026)',
+    '3rd Prize — InnovatX 2026, Coimbatore Institute of Technology (SQC Analyzer, Apr 2026)',
+  ],
+  certifications: [
+    'Supervised Machine Learning: Regression & Classification — Stanford Online / DeepLearning.AI (Aug 2026) | https://coursera.org/verify/NMD1S71PFRBO',
+    'Programming in Java (Elite + Silver, 85%) — NPTEL · IIT Kharagpur (Jul–Oct 2026)',
+    'Exploratory Data Analysis for Data Science with R (Elite, 67%) — NPTEL · IIT Kanpur (Apr 2026) | https://drive.google.com/file/d/1nedCwR-htSXOT5dK2lPTZacIQDbfLj9P/view?usp=sharing',
+    'Artificial Intelligence Fundamentals — IBM SkillsBuild (Jan 2026) | https://www.credly.com/badges/69a96b55-9ee5-4b5a-a437-7433109b2986',
+    'Getting Started with Artificial Intelligence — IBM SkillsBuild (Jan 2026) | https://www.credly.com/badges/3bf5cb6c-a135-4219-8d81-fc0b98d687bd',
+    'AI Literacy — IBM SkillsBuild (Feb 2026) | https://www.credly.com/go/SZhRx6cC',
+  ],
   skills: [
     {
       id: 'sk-1',
-      category: 'Languages',
-      items: ['TypeScript', 'Python', 'JavaScript', 'HTML/CSS', 'SQL'],
-      level: 92,
+      category: 'AI & LLMs',
+      items: ['Python', 'Llama 3.1', 'Gemini API', 'Ollama', 'SciPy', 'NumPy', 'pandas', 'R'],
+      level: 95,
     },
     {
       id: 'sk-2',
-      category: 'Frontend',
-      items: ['React', 'Next.js', 'Tailwind CSS', 'Canvas API', 'Framer Motion'],
-      level: 90,
+      category: 'Full-Stack',
+      items: ['Next.js', 'React 19', 'TypeScript', 'Java', 'FastAPI', 'Node.js'],
+      level: 92,
     },
     {
       id: 'sk-3',
-      category: 'Backend & Tools',
-      items: ['Node.js', 'Express', 'GitHub Actions', 'PostgreSQL', 'Docker'],
-      level: 84,
+      category: 'Graphs & DBs',
+      items: ['Neo4j', 'Cognee', 'PostgreSQL', 'pgvector', 'Graph RAG', 'SQL'],
+      level: 90,
+    },
+    {
+      id: 'sk-4',
+      category: 'UI/UX Craft',
+      items: ['Figma', 'Design Systems', 'Prototyping', 'Accessibility', 'Motion'],
+      level: 88,
     },
   ],
   projects: [
     {
       id: 'pr-1',
-      name: 'Interactive Portfolio Platform',
-      summary: 'Personal showcase with responsive layouts, interactive case studies, and fast static builds.',
-      stack: 'React · TypeScript · Tailwind',
-      url: 'https://rsaindhavi.dev',
+      name: 'TRACE — Compliance Engine',
+      summary:
+        '1st Prize @ IGGNITRON 24H. Enterprise AI for document intelligence, obligation extraction, Neo4j provenance, and local Llama 3.1 reasoning with pgvector citations.',
+      stack: 'Next.js · TypeScript · FastAPI · Llama 3.1 · Neo4j · pgvector',
+      url: 'https://trace-ten-bice.vercel.app/',
     },
     {
       id: 'pr-2',
-      name: 'GitHub Animated Terminal Profile',
-      summary: 'Custom gif-terminal fork displaying live stats, skills, and multi-scene terminal animations.',
-      stack: 'Python · gifos · GitHub Actions',
-      url: 'https://github.com/dbuzatto/gif-terminal',
+      name: 'EchoHive — Org Memory AI',
+      summary:
+        'Citation-grounded organizational memory with pre-LLM RBAC/ACL enforcement, 3-lane git-style decision diffs, Echo precedent discovery, and Cognee graph.',
+      stack: 'React 19 · TypeScript · Node.js · Gemini AI · pgvector · Cognee',
+      url: 'https://echo-hive-five.vercel.app',
     },
     {
       id: 'pr-3',
-      name: 'Developer Workflow Toolkit',
-      summary: 'Automated CLI utilities and visual documentation helpers for modern web repositories.',
-      stack: 'Node.js · Python · REST APIs',
-      url: 'https://github.com/rsaindhavi',
+      name: 'SQC Analyzer — Quality AI',
+      summary:
+        '3rd Prize @ InnovatX CIT. Statistical Quality Control analyzer for fibre industry process stability, variance tracking, and control-chart diagnostics.',
+      stack: 'Python · SciPy · NumPy · pandas · R · SPC',
+      url: 'https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing',
+    },
+    {
+      id: 'pr-4',
+      name: 'Cricket Platform — UI/UX',
+      summary:
+        'Responsive Figma design system and web platform spanning match centers, fixtures, team rankings, and scorecards across desktop, tablet, and mobile.',
+      stack: 'Figma · Design Systems · HTML/CSS · JavaScript',
+      url: 'https://github.com/hayk015/Cricket-website-UI',
     },
   ],
   stats: {
-    commits: 418,
-    stars: 64,
-    repos: 24,
-    followers: 38,
+    commits: 280,
+    stars: 3,
+    repos: 12,
+    followers: 2,
     rank: 'A+',
   },
 };
@@ -243,5 +282,5 @@ export const DEFAULT_STUDIO_CONFIG: StudioConfig = {
   showLiveStats: true,
   showCursor: true,
   loopForever: true,
-  customPromptHost: 'portfolio',
+  customPromptHost: 'cit-aiml',
 };

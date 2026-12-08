@@ -37,9 +37,12 @@ export interface PortfolioData {
   location: string;
   email: string;
   portfolioUrl: string;
+  linkedinUrl: string;
   githubUsername: string;
   education: string;
   focusAreas: string[];
+  awards: string[];
+  certifications: string[];
   skills: SkillGroup[];
   projects: ProjectItem[];
   stats: {
