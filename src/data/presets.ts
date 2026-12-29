@@ -249,11 +249,11 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     },
     {
       id: 'pr-3',
-      name: 'SQC Analyzer — Quality AI',
+      name: 'AEGIS-NIDS — Network Defense',
       summary:
-        '3rd Prize @ InnovatX CIT. Statistical Quality Control analyzer for fibre industry process stability, variance tracking, and control-chart diagnostics.',
-      stack: 'Python · SciPy · NumPy · pandas · R · SPC',
-      url: 'https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing',
+        'Full-stack Network Intrusion Detection & Prevention System with deterministic rules, calibrated ML ensemble (RF, XGBoost, Extra Trees) on NetFlow v3, zero-day GMM/Isolation Forest detection, and TreeSHAP/LIME SOC explainability.',
+      stack: 'Node.js 22 · TypeScript · Express · SQLite · XGBoost · Random Forest · TreeSHAP',
+      url: 'https://aegis-nids-psi.vercel.app/',
     },
     {
       id: 'pr-4',

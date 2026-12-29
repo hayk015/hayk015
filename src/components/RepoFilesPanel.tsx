@@ -574,7 +574,7 @@ export function RepoFilesPanel({
                 <div className="flex justify-center">
                   <img
                     src={README_MEDIA.techFloatingGif}
-                    alt="Animated floating tech stack"
+                    alt="Animated floating tech stack (Python, Next.js, HTML, CSS)"
                     className="w-full max-w-[360px] rounded-xl border border-[#30363D]"
                   />
                 </div>

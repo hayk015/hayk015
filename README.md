@@ -87,7 +87,7 @@
 | :---: | :--- | :--- | :--- | :---: |
 | **01** | **[TRACE — Compliance Engine](https://trace-ten-bice.vercel.app/)** | **1st Prize @ IGGNITRON 24H.** Enterprise AI for document intelligence, obligation extraction, Neo4j knowledge graph provenance, and hybrid local Llama 3.1 reasoning with pgvector citations and Copilot. | `Next.js · TypeScript · FastAPI · Llama 3.1 · Neo4j · pgvector` | [Live App ↗](https://trace-ten-bice.vercel.app/) · [Repo ↗](https://github.com/hayk015/TRACE) |
 | **02** | **[EchoHive — Org Memory AI](https://echo-hive-five.vercel.app)** | Citation-grounded organizational memory with pre-LLM dataset RBAC/ACL enforcement, 3-lane git-style decision evolution diffs, cross-project Echo precedent discovery, and Cognee graph. | `React 19 · TypeScript · Node.js · Gemini AI · pgvector · Cognee` | [Live App ↗](https://echo-hive-five.vercel.app) · [Repo ↗](https://github.com/Nimaai2007/Echo-Hive) |
-| **03** | **[SQC Analyzer — Quality AI](https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing)** | **3rd Prize @ InnovatX CIT.** Statistical Quality Control analyzer addressing real-world fibre industry process stability, variance tracking, and control-chart diagnostics at CIT Coimbatore. | `Python · SciPy · NumPy · pandas · R · SPC` | [Certificate ↗](https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing) |
+| **03** | **[AEGIS-NIDS — Network Defense](https://aegis-nids-psi.vercel.app/)** | Full-stack Network Intrusion Detection & Prevention System combining deterministic rules, calibrated ML ensemble (Random Forest, XGBoost, Extra Trees) on NetFlow v3 features, zero-day GMM/Isolation Forest anomaly detection, and real-time TreeSHAP/LIME explainability inside a live SOC dashboard. | `Node.js 22 · TypeScript · Express · SQLite · XGBoost · Random Forest · TreeSHAP` | [Live App ↗](https://aegis-nids-psi.vercel.app/) · [Repo ↗](https://github.com/hayk015/AEGIS-NIDS) |
 | **04** | **[Cricket Platform — UI/UX](https://github.com/hayk015/Cricket-website-UI)** | Responsive Figma design system and web platform spanning match centers, fixtures, team rankings, and scorecards across desktop, tablet, and mobile. | `Figma · Design Systems · HTML/CSS · JavaScript` | [Repository ↗](https://github.com/hayk015/Cricket-website-UI) |
 
 <p align="center">
@@ -97,7 +97,7 @@
 ## <img src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif" width="32" /> Capabilities & Animated Tech Stack
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/219923809-b86dc415-a0c2-4a38-bc88-ad6cf06395a8.gif" width="360" alt="Animated floating tech stack" />
+  <img src="./public/assets/tech-floating-laptop.gif" width="360" alt="Animated floating tech stack (Python, Next.js, HTML, CSS)" />
 </p>
 
 <p align="center">

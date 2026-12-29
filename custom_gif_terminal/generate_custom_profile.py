@@ -57,10 +57,10 @@ PROJECTS = [
         "url": "https://echo-hive-five.vercel.app",
     },
     {
-        "name": "SQC Analyzer — Quality AI",
-        "summary": "3rd Prize @ InnovatX CIT. Statistical Quality Control analyzer for fibre industry process stability and variance tracking.",
-        "stack": "Python · SciPy · NumPy · pandas · R · SPC",
-        "url": "https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing",
+        "name": "AEGIS-NIDS — Network Defense",
+        "summary": "Full-stack NIDS/IPS with deterministic rules, calibrated RF/XGBoost/Extra Trees ensemble on NetFlow v3, zero-day anomaly detection, and TreeSHAP/LIME explainability.",
+        "stack": "Node.js 22 · TypeScript · Express · SQLite · XGBoost · Random Forest · TreeSHAP",
+        "url": "https://aegis-nids-psi.vercel.app/",
     },
     {
         "name": "Cricket Platform — UI/UX",
